@@ -133,3 +133,20 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 **What I did**
 
 - Asked how the tests would work, then approved the plan
+
+## Angular setup
+
+**What we did**
+
+- Created an Angular 22 app in `clinic-web` with standalone components and Angular Material
+- Connected it to the backend with a dev proxy: `/api` goes to port 5030
+- Replaced the default page with a simple top bar
+
+**What the AI did**
+
+- Generated the project, wrote the setup, and checked that it builds and loads doctors through the proxy
+
+**What I did**
+
+- Asked for the setup, and we kept the frontend and backend in one repository
+- Checked the Angular version and structure

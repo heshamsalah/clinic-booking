@@ -36,7 +36,7 @@ public class AppointmentsController(BookingService bookingService) : ControllerB
         };
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:int}")] // route parameter
     public async Task<IActionResult> Cancel(int id)
     {
         if (!await bookingService.Cancel(id))

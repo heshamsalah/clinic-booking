@@ -7,9 +7,26 @@ public enum BookingError
     Conflict
 }
 
-public record BookingResult(AppointmentDto? Appointment, BookingError? Error, string? Message)
+public class BookingResult
 {
-    public static BookingResult Success(AppointmentDto appointment) => new(appointment, null, null);
+    public AppointmentDto? Appointment { get; }
+    public BookingError? Error { get; }
+    public string? Message { get; }
 
-    public static BookingResult Fail(BookingError error, string message) => new(null, error, message);
+    public BookingResult(AppointmentDto? appointment, BookingError? error, string? message)
+    {
+        Appointment = appointment;
+        Error = error;
+        Message = message;
+    }
+
+    public static BookingResult Success(AppointmentDto appointment)
+    {
+        return new BookingResult(appointment, null, null);
+    }
+
+    public static BookingResult Fail(BookingError error, string message)
+    {
+        return new BookingResult(null, error, message);
+    }
 }

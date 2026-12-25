@@ -10,7 +10,6 @@ public class DoctorsController(DoctorService doctorService) : ControllerBase
     public async Task<ActionResult<List<DoctorDto>>> GetDoctors()
     {
         var doctors = await doctorService.GetDoctors();
-
         return Ok(doctors);
     }
 }

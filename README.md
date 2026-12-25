@@ -52,4 +52,4 @@ dotnet test
 - Add a login for the receptionist
 - Let the receptionist move an appointment to another time
 
-How AI was used: [AI_USAGE.md](AI_USAGE.md)
+How AI was used: [AI_USAGE.md](ClinicBooking/AI_USAGE.md)

@@ -146,6 +146,26 @@ public class BookingServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Book_SlotTakenWhileSaving_IsConflict()
+    {
+        var rival = new Appointment { DoctorId = Doctor, PatientId = OtherPatient, StartsAt = FreeSlot };
+
+        var options = new DbContextOptionsBuilder<ClinicBookingDbContext>()
+            .UseSqlite(_connection)
+            .AddInterceptors(new RivalBooking(_db, rival))
+            .Options;
+
+        await using var db = new ClinicBookingDbContext(options);
+        var service = new BookingService(db, new FakeClock(SundayNineInKuwait));
+
+        var result = await service.Book(new BookAppointmentRequest(Doctor, Patient, FreeSlot));
+
+        Assert.Equal(BookingError.Conflict, result.Error);
+        Assert.Equal("This time was just booked.", result.Message);
+        Assert.Equal(1, await _db.Appointments.CountAsync());
+    }
+
+    [Fact]
     public async Task Cancel_FreesTheSlotAndKeepsTheRow()
     {
         var booked = await Book(Doctor, Patient, FreeSlot);

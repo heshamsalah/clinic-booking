@@ -125,14 +125,18 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 
 - Added 24 xUnit test cases for the booking rules, double booking and cancelling
 - Gave each test its own in-memory database and a fake clock with a fixed time
+- Added a race condition test: someone else takes the slot just before we save
 
 **What the AI did**
 
 - Wrote the tests and ran them: all 24 pass
+- Pointed out that the race condition was not tested, then wrote that test
 
 **What I did**
 
 - Asked how the tests would work, then approved the plan
+- Asked how to test the race condition, decided to add it, and put its helper class in its own file
+- Reviewed the tests line by line
 
 ## Angular setup
 
@@ -140,7 +144,6 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 
 - Created an Angular 22 app in `clinic-web` with standalone components and Angular Material
 - Connected it to the backend with a dev proxy: `/api` goes to port 5030
-- Replaced the default page with a simple top bar
 
 **What the AI did**
 

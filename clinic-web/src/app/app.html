@@ -1,0 +1,25 @@
+<header>
+  <div class="bar">
+    <a class="brand" routerLink="/">
+      <img src="logo.svg" alt="" width="38" height="38" />
+      Reception desk
+    </a>
+    <nav aria-label="Main">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        Home
+      </a>
+      <a routerLink="/book" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Book appointment
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>

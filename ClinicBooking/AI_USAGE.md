@@ -1,6 +1,6 @@
 # AI Usage
 
-Tool: Claude Code, inside JetBrains Rider.
+Tools: Claude Code, inside JetBrains Rider, and Claude Design for the UI design.
 
 I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits for my OK before changing code.
 
@@ -162,17 +162,17 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 - Built the home page: next patients, doctors with free times, and the appointments list with Cancel
 - Added green and red toasts, which show the message from the backend
 - Added the patient phone to the appointments API, because the design shows it
+- Changed small parts of the design: arrows to change the week, a date box on the home page, one width for both pages, and a logo
 
 **What the AI did**
 
-- Wrote the Angular code from my design
+- Implemented my design in Angular pixel by pixel, except for the small changes listed above
 - Tested the pages in a real browser: booking, conflicts, cancelling, phone size, and when the API is down
-- Explained the code by comparing Angular to React
 
 **What I did**
 
-- Gave the design for both pages
-- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, a logo, and a nav bar that stays in the same place
+- Made the design system and the design of both pages with Claude Design
+- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, and a nav bar that stays in the same place
 - Asked what happens when two doctors have a patient at the same time. The home page showed only one, so we fixed it to show both
 - Approved the "Finished" label for appointments that have ended
 

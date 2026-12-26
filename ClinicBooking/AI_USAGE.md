@@ -1,0 +1,215 @@
+# AI Usage
+
+Tool: Claude Code, inside JetBrains Rider.
+
+I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits for my OK before changing code.
+
+## Setup, part 1: SQLite database
+
+**What we did**
+
+- Connected the app to an in-memory SQLite database
+- Kept one connection open so the data stays while the app runs
+- Created the tables at startup with `EnsureCreated`
+
+**What the AI did**
+
+- Suggested the plan, edited the files, and checked that the app builds and runs
+- Explained the changes to me
+
+**What I did**
+
+- Wrote the spec and approved the change
+- Reviewed the connection string and the `DbContext` line by line
+
+## Setup, part 2: API basics
+
+**What we did**
+
+- Turned on controllers
+- Returned all errors in one format with `ProblemDetails`
+- Registered `TimeProvider` so tests can control the time
+
+**What the AI did**
+
+- Edited `Program.cs` and checked that the app runs
+
+**What I did**
+
+- Approved the plan and reviewed the changes
+
+## Doctors (backend)
+
+**What we did**
+
+- Added the `Doctors` table with 4 sample doctors
+- Added `GET /doctors`
+
+**What the AI did**
+
+- Wrote the code and tested the endpoint
+
+**What I did**
+
+- Asked for action results in the endpoints, and we chose `ActionResult<T>`
+- Asked to move the queries out of the controller, which gave us `DoctorService`
+- Checked the endpoint in Swagger
+
+## Patients (backend)
+
+**What we did**
+
+- Added the `Patients` table
+- Added `GET /patients` and `POST /patients`
+- Added validation for name, phone and date of birth
+
+**What the AI did**
+
+- Suggested the 8-digit phone format, wrote the code, and tested valid and invalid patients
+
+**What I did**
+
+- Approved the plan and the phone format
+
+## Appointments, part 1: view a day (backend)
+
+**What we did**
+
+- Added the `Appointments` table
+- Added a unique index so a doctor cannot be booked twice at the same time
+- Added `GET /appointments`
+
+**What the AI did**
+
+- Wrote the code and tested the endpoint with valid, missing and unknown values
+
+**What I did**
+
+- Approved the plan
+
+## Appointments, part 2: booking (backend)
+
+**What we did**
+
+- Added `POST /appointments` with all the booking rules in `BookingService`
+- Added a rule that a patient cannot have two appointments at the same time
+- Fixed the `doctorId` field in Swagger, which was treated as empty
+
+**What the AI did**
+
+- Suggested the patient rule and wrote the code
+- Tested each rule, and sent 6 bookings for one slot at the same moment: 1 was booked and 5 got `409`
+
+**What I did**
+
+- Approved the plan and the patient rule
+- Tried the endpoints in Swagger and found the `doctorId` problem
+
+## Appointments, part 3: cancel (backend)
+
+**What we did**
+
+- Added `DELETE /appointments/{id}`, which marks the appointment as cancelled and frees the slot
+
+**What the AI did**
+
+- Wrote the code, then tested cancelling, cancelling twice, an unknown id, and booking the freed slot again
+
+**What I did**
+
+- Approved the plan
+
+## Unit tests for booking
+
+**What we did**
+
+- Added 25 xUnit test cases for the booking rules, double booking and cancelling
+- Gave each test its own in-memory database and a fake clock with a fixed time
+- Added a race condition test: someone else takes the slot just before we save
+
+**What the AI did**
+
+- Wrote the tests and ran them: all 25 pass
+- Pointed out that the race condition was not tested, then wrote that test
+
+**What I did**
+
+- Asked how the tests would work, then approved the plan
+- Asked how to test the race condition, decided to add it, and put its helper class in its own file
+- Reviewed the tests line by line
+
+## Angular setup
+
+**What we did**
+
+- Created an Angular 22 app in `clinic-web` with standalone components and Angular Material
+- Connected it to the backend with a dev proxy: `/api` goes to port 5030
+
+**What the AI did**
+
+- Generated the project, wrote the setup, and checked that it builds and loads doctors through the proxy
+
+**What I did**
+
+- Asked for the setup, and we kept the frontend and backend in one repository
+- Checked the Angular version and structure
+
+## Booking page and home page (frontend)
+
+**What we did**
+
+- Built the booking page: pick a doctor, a day and a time, choose or add a patient, then book
+- Built the home page: next patients, doctors with free times, and the appointments list with Cancel
+- Added green and red toasts, which show the message from the backend
+- Added the patient phone to the appointments API, because the design shows it
+
+**What the AI did**
+
+- Wrote the Angular code from my design
+- Tested the pages in a real browser: booking, conflicts, cancelling, phone size, and when the API is down
+- Explained the code by comparing Angular to React
+
+**What I did**
+
+- Gave the design for both pages
+- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, a logo, and a nav bar that stays in the same place
+- Asked what happens when two doctors have a patient at the same time. The home page showed only one, so we fixed it to show both
+- Approved the "Finished" label for appointments that have ended
+
+I am new to Angular, so the AI wrote most of the frontend code.
+
+## Patients: sample data and validation
+
+**What we did**
+
+- Added 4 sample patients
+- Made the rules stricter for name, phone and date of birth, the same in Angular and in the API
+- Blocked adding the same patient twice with a unique index
+
+**What the AI did**
+
+- Suggested the name and phone rules, and wrote the code
+- Sent the same valid and invalid patients to the form and to the API, to check that both give the same answer
+- Warned me that starting from 1950 refuses older patients
+
+**What I did**
+
+- Asked for the sample patients and for validation on both sides
+- Chose the date of birth range, from 1950 to today, and a simpler error message
+- Asked what happens when two patients have the same name
+
+## Clear errors for wrong value types
+
+**What we did**
+
+- A wrong type, like `"doctorId": "x"`, showed an internal .NET message. Now each field has a clear message
+- Added 13 tests, so there are 38 in total
+
+**What the AI did**
+
+- Found the cause, wrote the fix and the tests, and ran them: all 38 pass
+- Found the same problem in `fullName`, `phone` and broken JSON
+
+**What I did**
+
+- Found the problem, and wrote the messages and the rules for the fix

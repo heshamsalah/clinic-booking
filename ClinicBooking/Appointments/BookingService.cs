@@ -28,6 +28,7 @@ public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider
                 appointment.DoctorId,
                 appointment.PatientId,
                 appointment.Patient.FullName,
+                appointment.Patient.Phone,
                 appointment.StartsAt))
             .ToListAsync();
     }
@@ -92,6 +93,7 @@ public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider
             doctorId,
             patientId,
             patient.FullName,
+            patient.Phone,
             startsAt));
     }
 

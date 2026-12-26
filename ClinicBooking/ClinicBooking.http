@@ -1,6 +1,0 @@
-@ClinicBooking_HostAddress = http://localhost:5030
-
-GET {{ClinicBooking_HostAddress}}/openapi/v1.json
-Accept: application/json
-
-###

@@ -3,7 +3,6 @@ using ClinicBooking.Patients;
 
 namespace ClinicBooking.Appointments;
 
-// This file describes one appointment. ClinicBookingDbContext.cs uses it, so EF Core can make the Appointments table.
 public class Appointment
 {
     public int Id { get; set; }

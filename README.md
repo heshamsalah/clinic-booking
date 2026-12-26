@@ -2,17 +2,25 @@
 
 A receptionist books patient appointments with doctors.
 
-**Status:** the backend is done. The Angular app is next.
-
 ## Run
 
-You need the .NET 10 SDK. There is no database to install.
+You need the .NET 10 SDK and Node.js. There is no database to install.
+
+1. Start the backend:
 
 ```bash
-dotnet run --project ClinicBooking
+dotnet run --project ClinicBooking --launch-profile http
 ```
 
-Open http://localhost:5030/swagger
+2. Start the frontend in a second terminal:
+
+```bash
+cd clinic-web
+npm install
+npm start
+```
+
+Open http://localhost:4200 for the app, or http://localhost:5030/swagger for the API.
 
 ## Test
 
@@ -37,7 +45,10 @@ dotnet test
 - No booking in the past
 - A doctor or a patient cannot have two appointments at the same time
 - Cancelling frees the slot
-- Phone numbers are exactly 8 digits, like `51234567`
+- Patient name: letters only, 2 to 100 characters
+- Patient phone: exactly 8 digits, like `51234567`, starting with 2, 4, 5, 6 or 9
+- Patient date of birth: from 1950 to today
+- The same patient (name, phone and date of birth) cannot be added twice
 
 ## Choices
 
@@ -49,6 +60,8 @@ dotnet test
 ## Possible improvements
 
 - Save the data to a file
+- Search patients by name or phone
+- Mark if the patient attended
 - Add a login for the receptionist
 - Let the receptionist move an appointment to another time
 

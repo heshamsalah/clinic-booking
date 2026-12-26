@@ -123,13 +123,13 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 
 **What we did**
 
-- Added 24 xUnit test cases for the booking rules, double booking and cancelling
+- Added 25 xUnit test cases for the booking rules, double booking and cancelling
 - Gave each test its own in-memory database and a fake clock with a fixed time
 - Added a race condition test: someone else takes the slot just before we save
 
 **What the AI did**
 
-- Wrote the tests and ran them: all 24 pass
+- Wrote the tests and ran them: all 25 pass
 - Pointed out that the race condition was not tested, then wrote that test
 
 **What I did**
@@ -153,3 +153,63 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 
 - Asked for the setup, and we kept the frontend and backend in one repository
 - Checked the Angular version and structure
+
+## Booking page and home page (frontend)
+
+**What we did**
+
+- Built the booking page: pick a doctor, a day and a time, choose or add a patient, then book
+- Built the home page: next patients, doctors with free times, and the appointments list with Cancel
+- Added green and red toasts, which show the message from the backend
+- Added the patient phone to the appointments API, because the design shows it
+
+**What the AI did**
+
+- Wrote the Angular code from my design
+- Tested the pages in a real browser: booking, conflicts, cancelling, phone size, and when the API is down
+- Explained the code by comparing Angular to React
+
+**What I did**
+
+- Gave the design for both pages
+- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, a logo, and a nav bar that stays in the same place
+- Asked what happens when two doctors have a patient at the same time. The home page showed only one, so we fixed it to show both
+- Approved the "Finished" label for appointments that have ended
+
+I am new to Angular, so the AI wrote most of the frontend code.
+
+## Patients: sample data and validation
+
+**What we did**
+
+- Added 4 sample patients
+- Made the rules stricter for name, phone and date of birth, the same in Angular and in the API
+- Blocked adding the same patient twice with a unique index
+
+**What the AI did**
+
+- Suggested the name and phone rules, and wrote the code
+- Sent the same valid and invalid patients to the form and to the API, to check that both give the same answer
+- Warned me that starting from 1950 refuses older patients
+
+**What I did**
+
+- Asked for the sample patients and for validation on both sides
+- Chose the date of birth range, from 1950 to today, and a simpler error message
+- Asked what happens when two patients have the same name
+
+## Clear errors for wrong value types
+
+**What we did**
+
+- A wrong type, like `"doctorId": "x"`, showed an internal .NET message. Now each field has a clear message
+- Added 13 tests, so there are 38 in total
+
+**What the AI did**
+
+- Found the cause, wrote the fix and the tests, and ran them: all 38 pass
+- Found the same problem in `fullName`, `phone` and broken JSON
+
+**What I did**
+
+- Found the problem, and wrote the messages and the rules for the fix

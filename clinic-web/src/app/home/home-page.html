@@ -1,0 +1,116 @@
+<div class="home">
+  <section class="welcome">
+    <div>
+      <h1>Welcome to our clinic</h1>
+      <p>Sunday to Thursday, 8:00 to 16:00</p>
+    </div>
+    <a class="button button-light" routerLink="/book">Book appointment</a>
+  </section>
+
+  @if (loadFailed()) {
+    <p class="load-error" role="alert">
+      Could not load the clinic data.
+      <button class="button button-outline" type="button" (click)="reload()">Try again</button>
+    </p>
+  }
+
+  @if (isLoaded()) {
+    <section class="next" aria-label="Next patient">
+      @if (nextAppointments().length) {
+        <strong class="next-time">{{ nextAppointments()[0].startsAt | date: 'HH:mm' }}</strong>
+        <div class="next-details">
+          <p class="next-label">
+            {{ nextAppointments().length === 1 ? 'Next patient' : 'Next patients' }} ·
+            {{ date() | date: 'EEEE d MMMM' }}
+          </p>
+          <ul class="next-patients">
+            @for (next of nextAppointments(); track next.id) {
+              <li>
+                <p>
+                  <strong class="next-name">{{ next.patientName }}</strong>
+                  {{ next.patientPhone | kuwaitPhone }}
+                </p>
+                <p>{{ doctorName(next.doctorId) }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+      } @else {
+        <p>No upcoming patients on {{ date() | date: 'EEEE d MMMM' }}.</p>
+      }
+    </section>
+  }
+
+  <section aria-labelledby="doctors-title">
+    <h2 id="doctors-title">Our doctors</h2>
+    <div class="doctors">
+      @for (card of doctorCards(); track card.doctor.id) {
+        <article class="card">
+          <div class="doctor">
+            <span class="initials" aria-hidden="true">{{ card.initials }}</span>
+            <div>
+              <h3>{{ card.doctor.name }}</h3>
+              <p class="muted">{{ card.doctor.specialty }}</p>
+            </div>
+          </div>
+          @if (isLoaded()) {
+            <p>{{ card.freeSlots.length }} free times on {{ date() | date: 'EEEE' }}</p>
+            @if (card.freeSlots.length) {
+              <p class="next-free">Next free: {{ card.freeSlots[0] | date: 'HH:mm' }}</p>
+            }
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="appointments-title">
+    <div class="appointments-header">
+      <h2 id="appointments-title">Appointments</h2>
+      <label class="field">
+        Date
+        <input type="date" required [ngModel]="date()" (ngModelChange)="selectDate($event)" />
+      </label>
+      <label class="field">
+        Doctor
+        <select [ngModel]="doctorId()" (ngModelChange)="doctorId.set($event)">
+          <option [ngValue]="null">All doctors</option>
+          @for (doctor of doctors(); track doctor.id) {
+            <option [ngValue]="doctor.id">{{ doctor.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (isLoaded()) {
+      <ul class="appointments">
+        @for (appointment of visibleAppointments(); track appointment.id) {
+          <li [class.highlight]="nextAppointments().includes(appointment)">
+            <strong class="time">{{ appointment.startsAt | date: 'HH:mm' }}</strong>
+            <div class="details">
+              <p>
+                <strong>{{ appointment.patientName }}</strong>
+                {{ appointment.patientPhone | kuwaitPhone }}
+              </p>
+              <p class="muted">{{ doctorName(appointment.doctorId) }}</p>
+            </div>
+            @if (isFinished(appointment)) {
+              <span class="badge badge-finished">Finished</span>
+            } @else {
+              <button
+                class="button button-danger"
+                type="button"
+                [attr.aria-label]="'Cancel ' + appointment.patientName"
+                (click)="cancel(appointment)"
+              >
+                Cancel
+              </button>
+            }
+          </li>
+        } @empty {
+          <li class="muted">No appointments on this day.</li>
+        }
+      </ul>
+    }
+  </section>
+</div>

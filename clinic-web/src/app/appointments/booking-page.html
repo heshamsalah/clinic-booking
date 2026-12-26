@@ -1,0 +1,154 @@
+<h1 class="visually-hidden">Book appointment</h1>
+
+@if (loadFailed()) {
+  <p class="load-error" role="alert">
+    Could not load the clinic data.
+    <button class="button button-outline" type="button" (click)="reload()">Try again</button>
+  </p>
+}
+
+<div class="booking">
+  <section class="choices" aria-label="Doctor and day">
+    @for (item of doctors(); track item.id) {
+      <button
+        class="choice doctor"
+        type="button"
+        [class.selected]="item.id === doctor()?.id"
+        [attr.aria-pressed]="item.id === doctor()?.id"
+        (click)="selectDoctor(item.id)"
+      >
+        <strong>{{ item.name }}</strong>
+        <span>{{ item.specialty }}</span>
+      </button>
+    }
+
+    <div class="week">
+      <button
+        class="choice arrow"
+        type="button"
+        aria-label="Previous week"
+        [disabled]="!canGoBack()"
+        (click)="moveWeek(-1)"
+      >
+        ‹
+      </button>
+      <strong>{{ day() | date: 'MMMM yyyy' }}</strong>
+      <button class="choice arrow" type="button" aria-label="Next week" (click)="moveWeek(1)">
+        ›
+      </button>
+    </div>
+
+    <div class="days">
+      @for (item of weekDays(); track item) {
+        <button
+          class="choice day"
+          type="button"
+          [class.selected]="item === day()"
+          [attr.aria-pressed]="item === day()"
+          [attr.aria-label]="item | date: 'EEEE d MMMM'"
+          [disabled]="item < firstDay()"
+          (click)="selectDay(item)"
+        >
+          <span>{{ item | date: 'EEE' }}</span>
+          <span>{{ item | date: 'd' }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="slots" aria-label="Times">
+    @for (slot of slots(); track slot.startsAt) {
+      @if (slot.appointment; as appointment) {
+        <div class="slot booked">
+          <strong>{{ slot.startsAt | date: 'HH:mm' }}</strong>
+          <span class="badge" [class.badge-finished]="slot.isFinished">
+            {{ slot.isFinished ? 'Finished' : 'Booked' }}
+          </span>
+          <span class="patient">
+            {{ appointment.patientName }} · {{ appointment.patientPhone | kuwaitPhone }}
+          </span>
+          @if (!slot.isFinished) {
+            <button
+              class="button button-danger"
+              type="button"
+              [attr.aria-label]="'Cancel ' + appointment.patientName"
+              (click)="cancel(appointment)"
+            >
+              Cancel
+            </button>
+          }
+        </div>
+      } @else {
+        <button
+          class="choice slot"
+          type="button"
+          [class.selected]="slot === selectedSlot()"
+          [attr.aria-pressed]="slot === selectedSlot()"
+          [disabled]="slot.isPast"
+          (click)="selectSlot(slot.startsAt)"
+        >
+          <strong>{{ slot.startsAt | date: 'HH:mm' }}</strong>
+          @if (slot.isPast) {
+            <span>Past</span>
+          } @else if (slot === selectedSlot()) {
+            <span>Selected</span>
+          } @else {
+            <span>+ Book</span>
+          }
+        </button>
+      }
+    }
+  </section>
+
+  <section class="ticket" aria-labelledby="ticket-title">
+    <h2 id="ticket-title">Appointment ticket</h2>
+    <p class="ticket-time">
+      @if (selectedSlot(); as slot) {
+        {{ slot.startsAt | date: 'HH:mm' }}
+      } @else {
+        --:--
+      }
+    </p>
+    <p class="ticket-day">{{ day() | date: 'EEEE d MMMM' }}</p>
+
+    @if (doctor(); as doctor) {
+      <p class="ticket-doctor">{{ doctor.name }}<br />{{ doctor.specialty }}</p>
+    }
+
+    <label class="field">
+      Patient
+      <select [ngModel]="patientId()" (ngModelChange)="patientId.set($event)">
+        <option [ngValue]="null" disabled hidden>
+          {{ patients().length ? 'Select a patient' : 'No patients yet' }}
+        </option>
+        @for (patient of patients(); track patient.id) {
+          <option [ngValue]="patient.id">
+            {{ patient.fullName }} · {{ patient.phone | kuwaitPhone }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <button
+      class="button button-outline"
+      type="button"
+      [attr.aria-expanded]="isAddingPatient()"
+      (click)="isAddingPatient.set(!isAddingPatient())"
+    >
+      {{ isAddingPatient() ? 'Close' : 'Add new patient' }}
+    </button>
+
+    @if (isAddingPatient()) {
+      <app-patient-form (saved)="usePatient($event)" />
+    }
+
+    <button
+      class="button button-primary"
+      type="button"
+      [disabled]="!selectedSlot() || patientId() === null || isBooking()"
+      (click)="book()"
+    >
+      Book
+    </button>
+  </section>
+</div>

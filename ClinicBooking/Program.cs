@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using ClinicBooking;
 using ClinicBooking.Appointments;
 using ClinicBooking.Data;
 using ClinicBooking.Doctors;
@@ -16,7 +17,15 @@ keepAliveConnection.Open();
 // Add services to the container.
 builder.Services.AddDbContext<ClinicBookingDbContext>(options =>
     options.UseSqlite(connectionString));
-builder.Services.AddControllers();
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+{
+    var createResponse = options.InvalidModelStateResponseFactory;
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        InvalidJsonErrors.Replace(context.ModelState);
+        return createResponse(context);
+    };
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DoctorService>();

@@ -2,10 +2,22 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ClinicBooking.Appointments;
 
-public record BookAppointmentRequest(
+public class BookAppointmentRequest
+{
+    // int? can be null, so [Required] can tell when it's missing. A normal int would become 0 and pass.
     [Required(ErrorMessage = "Doctor is required.")]
-    int? DoctorId,
+    public int? DoctorId { get; set; }
+
     [Required(ErrorMessage = "Patient is required.")]
-    int? PatientId,
+    public int? PatientId { get; set; }
+
     [Required(ErrorMessage = "Start time is required.")]
-    DateTime? StartsAt);
+    public DateTime? StartsAt { get; set; }
+
+    public BookAppointmentRequest(int? doctorId, int? patientId, DateTime? startsAt)
+    {
+        DoctorId = doctorId;
+        PatientId = patientId;
+        StartsAt = startsAt;
+    }
+}

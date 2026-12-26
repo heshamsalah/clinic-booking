@@ -10,8 +10,8 @@ public class BookingServiceTests : IDisposable
 {
     private const int Doctor = 1;
     private const int OtherDoctor = 2;
-    private const int Patient = 1;
-    private const int OtherPatient = 2;
+    private const int Patient = 101;
+    private const int OtherPatient = 102;
     private const int UnknownId = 99;
 
     private static readonly DateTime FreeSlot = new(2026, 12, 28, 10, 0, 0);
@@ -61,6 +61,7 @@ public class BookingServiceTests : IDisposable
 
         Assert.Null(result.Error);
         Assert.Equal("Ali", result.Appointment!.PatientName);
+        Assert.Equal("51234567", result.Appointment.PatientPhone);
         Assert.Equal(1, await _db.Appointments.CountAsync());
     }
 
@@ -207,5 +208,6 @@ public class BookingServiceTests : IDisposable
         var only = Assert.Single(appointments);
         Assert.Equal(FreeSlot, only.StartsAt);
         Assert.Equal(Patient, only.PatientId);
+        Assert.Equal("51234567", only.PatientPhone);
     }
 }

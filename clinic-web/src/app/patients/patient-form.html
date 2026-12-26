@@ -1,0 +1,42 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label class="field">
+    Full name
+    <input
+      formControlName="fullName"
+      maxlength="100"
+      autocomplete="off"
+      [attr.aria-invalid]="!!errorOf('fullName')"
+      aria-describedby="full-name-error"
+    />
+  </label>
+  <p class="error" id="full-name-error">{{ errorOf('fullName') }}</p>
+
+  <label class="field">
+    Phone (+965)
+    <input
+      formControlName="phone"
+      type="tel"
+      maxlength="8"
+      placeholder="51234567"
+      autocomplete="off"
+      [attr.aria-invalid]="!!errorOf('phone')"
+      aria-describedby="phone-error"
+    />
+  </label>
+  <p class="error" id="phone-error">{{ errorOf('phone') }}</p>
+
+  <label class="field">
+    Date of birth
+    <input
+      formControlName="dateOfBirth"
+      type="date"
+      [attr.min]="oldestDate"
+      [attr.max]="today"
+      [attr.aria-invalid]="!!errorOf('dateOfBirth')"
+      aria-describedby="date-of-birth-error"
+    />
+  </label>
+  <p class="error" id="date-of-birth-error">{{ errorOf('dateOfBirth') }}</p>
+
+  <button class="button button-dark" type="submit" [disabled]="isSaving()">Save patient</button>
+</form>

@@ -32,12 +32,11 @@ public class AppointmentsController(BookingService bookingService) : ControllerB
             BookingError.Invalid => Problem(detail: result.Message, statusCode: StatusCodes.Status400BadRequest),
             BookingError.NotFound => Problem(detail: result.Message, statusCode: StatusCodes.Status404NotFound),
             BookingError.Conflict => Problem(detail: result.Message, statusCode: StatusCodes.Status409Conflict),
-            // Status: 201. Header: the URL of GetAppointments (/appointments). Body: the new appointment as JSON.
             _ => CreatedAtAction(nameof(GetAppointments), result.Appointment)
         };
     }
 
-    [HttpDelete("{id:int}")] // route parameter
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> Cancel(int id)
     {
         if (!await bookingService.Cancel(id))

@@ -22,6 +22,16 @@ npm start
 
 Open http://localhost:4200 for the app, or http://localhost:5030/swagger for the API.
 
+### With Docker
+
+You only need Docker:
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8081. Swagger is not available here, only in the normal run.
+
 ## Test
 
 ```bash

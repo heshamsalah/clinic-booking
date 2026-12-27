@@ -146,6 +146,12 @@ body {
   font-weight: 400;
 }
 
+.field input {
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .field [aria-invalid='true'] {
   border-color: var(--danger);
 }

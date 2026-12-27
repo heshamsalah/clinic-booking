@@ -1,8 +1,20 @@
 # AI Usage
 
-Tool: Claude Code, inside JetBrains Rider.
+Tools: Claude Code, inside JetBrains Rider, and Claude Design for the UI design.
 
 I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits for my OK before changing code.
+
+## How I work
+
+**Plan > Implement > Review**, for each part:
+
+| Step | What the AI does | What I do |
+|---|---|---|
+| Plan | Suggests a plan | Decide what to build, then approve or change the plan |
+| Implement | Writes the code and tests it | Answer its questions and make the decisions |
+| Review | Explains the code and fixes what I find | Read the code, try the app, ask questions and ask for changes |
+
+Each part below says what we did, what the AI did, and what I did.
 
 ## Setup, part 1: SQLite database
 
@@ -22,7 +34,7 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 - Wrote the spec and approved the change
 - Reviewed the connection string and the `DbContext` line by line
 
-## Setup, part 2: API basics
+## Setup, part 2: API 
 
 **What we did**
 
@@ -162,17 +174,17 @@ I wrote the spec in `CLAUDE.md`. The AI works on one part at a time and waits fo
 - Built the home page: next patients, doctors with free times, and the appointments list with Cancel
 - Added green and red toasts, which show the message from the backend
 - Added the patient phone to the appointments API, because the design shows it
+- Changed small parts of the design: arrows to change the week, a date box on the home page, one width for both pages, and a logo
 
 **What the AI did**
 
-- Wrote the Angular code from my design
+- Implemented my design in Angular pixel by pixel, except for the small changes listed above
 - Tested the pages in a real browser: booking, conflicts, cancelling, phone size, and when the API is down
-- Explained the code by comparing Angular to React
 
 **What I did**
 
-- Gave the design for both pages
-- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, a logo, and a nav bar that stays in the same place
+- Made the design system and the design of both pages with Claude Design
+- Tried the app and asked for changes: a clear "Booked" label with Cancel, a toast instead of the browser popup, hover effects, and a nav bar that stays in the same place
 - Asked what happens when two doctors have a patient at the same time. The home page showed only one, so we fixed it to show both
 - Approved the "Finished" label for appointments that have ended
 
@@ -198,18 +210,21 @@ I am new to Angular, so the AI wrote most of the frontend code.
 - Chose the date of birth range, from 1950 to today, and a simpler error message
 - Asked what happens when two patients have the same name
 
-## Clear errors for wrong value types
+
+## Docker
 
 **What we did**
 
-- A wrong type, like `"doctorId": "x"`, showed an internal .NET message. Now each field has a clear message
-- Added 13 tests, so there are 38 in total
+- Added a Dockerfile for the backend and one for the frontend
+- Used nginx to send the Angular files and pass `/api` to the backend
+- Added `docker-compose.yml`, so one command starts both
 
 **What the AI did**
 
-- Found the cause, wrote the fix and the tests, and ran them: all 38 pass
-- Found the same problem in `fullName`, `phone` and broken JSON
+- Suggested the plan and wrote the files
+- Ran the app in Docker and tested both pages, a booking and a double booking
 
 **What I did**
 
-- Found the problem, and wrote the messages and the rules for the fix
+- Decided to add Docker, and asked for one Dockerfile for each side and for the compose file
+- Asked what nginx does and why we need it

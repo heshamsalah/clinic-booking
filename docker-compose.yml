@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./ClinicBooking
+
+  web:
+    build: ./clinic-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - api

@@ -4,7 +4,6 @@ namespace ClinicBooking.Appointments;
 
 public class BookAppointmentRequest
 {
-    // int? can be null, so [Required] can tell when it's missing. A normal int would become 0 and pass.
     [Required(ErrorMessage = "Doctor is required.")]
     public int? DoctorId { get; set; }
 

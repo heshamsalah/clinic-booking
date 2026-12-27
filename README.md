@@ -57,7 +57,7 @@ dotnet test
 - Cancelling frees the slot
 - Patient name: letters only, 2 to 100 characters
 - Patient phone: exactly 8 digits, like `51234567`, starting with 2, 4, 5, 6 or 9
-- Patient date of birth: from 1950 to today
+- Patient date of birth: from 1900 to today
 - The same patient (name, phone and date of birth) cannot be added twice
 
 ## Choices

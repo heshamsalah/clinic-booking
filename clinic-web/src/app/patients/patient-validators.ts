@@ -5,7 +5,7 @@ const NAME = /^\p{L}[\p{L}\p{M} .'-]+$/u;
 const PHONE = /^[24569][0-9]{7}$/;
 const MAX_NAME_LENGTH = 100;
 
-export const OLDEST_DATE_OF_BIRTH = '1950-01-01';
+export const OLDEST_DATE_OF_BIRTH = '1900-01-01';
 
 export function validName(control: AbstractControl<string>): ValidationErrors | null {
   const name = control.value.trim();

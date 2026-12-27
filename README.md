@@ -22,6 +22,16 @@ npm start
 
 Open http://localhost:4200 for the app, or http://localhost:5030/swagger for the API.
 
+### With Docker
+
+You only need Docker:
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8081. Swagger is not available here, only in the normal run.
+
 ## Test
 
 ```bash
@@ -47,7 +57,7 @@ dotnet test
 - Cancelling frees the slot
 - Patient name: letters only, 2 to 100 characters
 - Patient phone: exactly 8 digits, like `51234567`, starting with 2, 4, 5, 6 or 9
-- Patient date of birth: from 1950 to today
+- Patient date of birth: from 1900 to today
 - The same patient (name, phone and date of birth) cannot be added twice
 
 ## Choices

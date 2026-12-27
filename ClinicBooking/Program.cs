@@ -14,7 +14,6 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 using var keepAliveConnection = new SqliteConnection(connectionString);
 keepAliveConnection.Open();
 
-// Add services to the container.
 builder.Services.AddDbContext<ClinicBookingDbContext>(options =>
     options.UseSqlite(connectionString));
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
@@ -32,7 +31,6 @@ builder.Services.AddScoped<DoctorService>();
 builder.Services.AddScoped<PatientService>();
 builder.Services.AddScoped<BookingService>();
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
@@ -47,7 +45,6 @@ using (var scope = app.Services.CreateScope())
 
 app.UseExceptionHandler();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

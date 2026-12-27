@@ -174,3 +174,10 @@ h3 {
 .details strong {
   margin-right: 12px;
 }
+
+@media (max-width: 600px) {
+  .appointments-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

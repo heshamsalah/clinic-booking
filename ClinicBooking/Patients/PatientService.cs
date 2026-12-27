@@ -7,7 +7,7 @@ namespace ClinicBooking.Patients;
 public class PatientService(ClinicBookingDbContext db, TimeProvider timeProvider)
 {
     private const int UniqueConstraintError = 2067;
-    private static readonly DateOnly OldestDateOfBirth = new(1950, 1, 1);
+    private static readonly DateOnly OldestDateOfBirth = new(1900, 1, 1);
 
     public async Task<List<PatientDto>> GetPatients()
     {

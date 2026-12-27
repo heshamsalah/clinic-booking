@@ -5,13 +5,13 @@ namespace ClinicBooking.Appointments;
 public class BookAppointmentRequest
 {
     [Required(ErrorMessage = "Doctor is required.")]
-    public int? DoctorId { get; }
+    public int? DoctorId { get; set; }
 
     [Required(ErrorMessage = "Patient is required.")]
-    public int? PatientId { get; }
+    public int? PatientId { get; set; }
 
     [Required(ErrorMessage = "Start time is required.")]
-    public DateTime? StartsAt { get; }
+    public DateTime? StartsAt { get; set; }
 
     public BookAppointmentRequest(int? doctorId, int? patientId, DateTime? startsAt)
     {

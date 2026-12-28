@@ -2,8 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, output, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { kuwaitNow } from '../shared/clinic-time';
-import { Notifier } from '../shared/notifier';
+import { kuwaitNow } from '../Shared/clinic-time';
+import { Notifier } from '../Shared/notifier';
 import { Patient } from './patient';
 import { PatientService } from './patient-service';
 import {

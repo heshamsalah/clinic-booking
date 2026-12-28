@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "clinic-web": {
+    "ClinicWeb": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -82,10 +82,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "clinic-web:build:production"
+              "buildTarget": "ClinicWeb:build:production"
             },
             "development": {
-              "buildTarget": "clinic-web:build:development"
+              "buildTarget": "ClinicWeb:build:development"
             }
           },
           "defaultConfiguration": "development"

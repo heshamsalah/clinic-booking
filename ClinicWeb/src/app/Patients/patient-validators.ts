@@ -1,5 +1,5 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
-import { kuwaitNow } from '../shared/clinic-time';
+import { kuwaitNow } from '../Shared/clinic-time';
 
 const NAME = /^\p{L}[\p{L}\p{M} .'-]+$/u;
 const PHONE = /^[24569][0-9]{7}$/;

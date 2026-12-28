@@ -3,7 +3,7 @@ services:
     build: ./ClinicBooking
 
   web:
-    build: ./clinic-web
+    build: ./ClinicWeb
     ports:
       - "8081:80"
     depends_on:

@@ -12,8 +12,13 @@ export class AppointmentService {
   }
 
   getForDoctors(doctorIds: number[], date: string): Observable<Appointment[]> {
-    return forkJoin(doctorIds.map((doctorId) => this.getForDoctor(doctorId, date))).pipe(
-      map((lists) => lists.flat().sort((a, b) => a.startsAt.localeCompare(b.startsAt))),
+    const requests = doctorIds.map((doctorId) => this.getForDoctor(doctorId, date));
+
+    return forkJoin(requests).pipe(
+      map((lists) => {
+        const appointments = lists.flat();
+        return appointments.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+      }),
     );
   }
 

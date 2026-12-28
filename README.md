@@ -15,7 +15,7 @@ dotnet run --project ClinicBooking --launch-profile http
 2. Start the frontend in a second terminal:
 
 ```bash
-cd clinic-web
+cd ClinicWeb
 npm install
 npm start
 ```
@@ -62,7 +62,7 @@ dotnet test
 
 ## Diagram
 
-The diagrams are in [clinic-diagrams.pdf](docs/clinic-diagrams.pdf).
+The diagrams are in [clinic-diagrams.pdf](Docs/clinic-diagrams.pdf).
 
 ## Choices
 

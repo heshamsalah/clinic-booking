@@ -151,7 +151,7 @@ Each part below says what we did, what the AI did, and what I did.
 
 **What we did**
 
-- Created an Angular 22 app in `clinic-web` with standalone components and Angular Material
+- Created an Angular 22 app in `ClinicWeb` with standalone components and Angular Material
 - Connected it to the backend with a dev proxy: `/api` goes to port 5030
 
 **What the AI did**

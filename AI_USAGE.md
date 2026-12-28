@@ -135,19 +135,16 @@ Each part below says what we did, what the AI did, and what I did.
 
 **What we did**
 
-- Added 25 xUnit test cases for the booking rules, double booking and cancelling
+- Added 24 xUnit test cases for the booking rules, double booking and cancelling
 - Gave each test its own in-memory database and a fake clock with a fixed time
-- Added a race condition test: someone else takes the slot just before we save
 
 **What the AI did**
 
-- Wrote the tests and ran them: all 25 pass
-- Pointed out that the race condition was not tested, then wrote that test
+- Wrote the tests and ran them: all 24 pass
 
 **What I did**
 
 - Asked how the tests would work, then approved the plan
-- Asked how to test the race condition, decided to add it, and put its helper class in its own file
 - Reviewed the tests line by line
 
 ## Angular setup
@@ -207,9 +204,24 @@ I am new to Angular, so the AI wrote most of the frontend code.
 **What I did**
 
 - Asked for the sample patients and for validation on both sides
-- Chose the date of birth range, from 1950 to today, and a simpler error message
+- Chose the date of birth range and a simpler error message. The range first started from 1950, and was later changed to start from 1900
 - Asked what happens when two patients have the same name
 
+## Clear errors for wrong value types
+
+**What we did**
+
+- A wrong type, like `"doctorId": "x"`, showed an internal .NET message. Now each field has a clear message, from `InvalidJsonErrors`
+- Added 13 test cases for `InvalidJsonErrors`. With the 24 booking test cases, there are 37 in total
+
+**What the AI did**
+
+- Found the cause, wrote the fix and the tests, and ran them: all 37 pass
+- Found the same problem in `fullName`, `phone` and broken JSON
+
+**What I did**
+
+- Found the problem, and wrote the messages and the rules for the fix
 
 ## Docker
 

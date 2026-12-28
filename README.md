@@ -60,6 +60,10 @@ dotnet test
 - Patient date of birth: from 1900 to today
 - The same patient (name, phone and date of birth) cannot be added twice
 
+## Diagram
+
+The diagrams are in [clinic-diagrams.pdf](docs/clinic-diagrams.pdf).
+
 ## Choices
 
 - **SQLite in memory:** runs with no setup, but data is lost on restart

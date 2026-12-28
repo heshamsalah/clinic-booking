@@ -67,12 +67,6 @@ dotnet test
 - **Services:** controllers stay small, and the booking rules live in `BookingService`
 - **Unique indexes:** the database blocks double booking, even when two people book at the same moment
 
-## Possible improvements
 
-- Save the data to a file
-- Search patients by name or phone
-- Mark if the patient attended
-- Add a login for the receptionist
-- Let the receptionist move an appointment to another time
 
 How AI was used: [AI_USAGE.md](AI_USAGE.md)

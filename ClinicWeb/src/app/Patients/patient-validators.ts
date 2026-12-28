@@ -1,7 +1,7 @@
 import { AbstractControl, ValidationErrors } from '@angular/forms';
-import { kuwaitNow } from '../shared/clinic-time';
+import { kuwaitNow } from '../Shared/clinic-time';
 
-const NAME = /^\p{L}[\p{L}\p{M} .'-]+$/u;
+const NAME = /^\p{L}[\p{L}\p{M}.'-]*( +\p{L}[\p{L}\p{M}.'-]*)+$/u;
 const PHONE = /^[24569][0-9]{7}$/;
 const MAX_NAME_LENGTH = 100;
 
@@ -19,7 +19,7 @@ export function validName(control: AbstractControl<string>): ValidationErrors | 
   }
 
   if (!NAME.test(name)) {
-    return { message: 'Full name must be at least 2 letters, with no numbers or symbols.' };
+    return { message: 'Please enter a first and last name, with no numbers or symbols.' };
   }
 
   return null;

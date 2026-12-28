@@ -6,7 +6,7 @@ public class CreatePatientRequest
 {
     [Required(ErrorMessage = "Full name is required.")]
     [StringLength(100, ErrorMessage = "Full name cannot be longer than 100 characters.")]
-    [RegularExpression(@"^\p{L}[\p{L}\p{M} .'-]+$", ErrorMessage = "Full name must be at least 2 letters, with no numbers or symbols.")]
+    [RegularExpression(@"^\p{L}[\p{L}\p{M}.'-]*( +\p{L}[\p{L}\p{M}.'-]*)+$", ErrorMessage = "Please enter a first and last name, with no numbers or symbols.")]
     public string FullName { get; set; }
 
     [Required(ErrorMessage = "Phone is required.")]

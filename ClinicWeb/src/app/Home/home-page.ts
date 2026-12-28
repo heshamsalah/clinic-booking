@@ -5,13 +5,13 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
-import { Appointment } from '../appointments/appointment';
-import { AppointmentService } from '../appointments/appointment-service';
-import { DoctorService } from '../doctors/doctor-service';
-import { KuwaitPhonePipe } from '../patients/kuwait-phone-pipe';
-import { ClinicClock } from '../shared/clinic-clock';
-import { firstOpenDay, hasEnded, slotsOf } from '../shared/clinic-time';
-import { Notifier } from '../shared/notifier';
+import { Appointment } from '../Appointments/appointment';
+import { AppointmentService } from '../Appointments/appointment-service';
+import { DoctorService } from '../Doctors/doctor-service';
+import { KuwaitPhonePipe } from '../Patients/kuwait-phone-pipe';
+import { ClinicClock } from '../Shared/clinic-clock';
+import { firstOpenDay, hasEnded, slotsOf } from '../Shared/clinic-time';
+import { Notifier } from '../Shared/notifier';
 
 @Component({
   selector: 'app-home-page',

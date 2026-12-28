@@ -15,7 +15,7 @@ dotnet run --project ClinicBooking --launch-profile http
 2. Start the frontend in a second terminal:
 
 ```bash
-cd clinic-web
+cd ClinicWeb
 npm install
 npm start
 ```
@@ -55,14 +55,14 @@ dotnet test
 - No booking in the past
 - A doctor or a patient cannot have two appointments at the same time
 - Cancelling frees the slot
-- Patient name: letters only, 2 to 100 characters
+- Patient name: first and last name, no numbers or symbols, up to 100 characters
 - Patient phone: exactly 8 digits, like `51234567`, starting with 2, 4, 5, 6 or 9
 - Patient date of birth: from 1900 to today
 - The same patient (name, phone and date of birth) cannot be added twice
 
 ## Diagram
 
-The diagrams are in [clinic-diagrams.pdf](docs/clinic-diagrams.pdf).
+The diagrams are in [clinic-diagrams.pdf](Docs/clinic-diagrams.pdf).
 
 ## Choices
 

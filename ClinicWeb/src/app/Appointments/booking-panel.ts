@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { finalize } from 'rxjs';
 import { PatientPicker } from '../Patients/patient-picker';
@@ -95,7 +94,6 @@ export class BookingPanel {
           this.notifier.success(this.text().booked(appointment.patientName));
           this.store.patient.set(null);
         },
-        error: (response: HttpErrorResponse) => this.notifier.error(response),
       });
   }
 }

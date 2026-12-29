@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { Observable, finalize } from 'rxjs';
 import { dialCodeOf } from '../Patients/countries';
@@ -127,7 +126,6 @@ export class AppointmentsDialog {
   private save(request: Observable<void>, message: string): void {
     request.pipe(finalize(() => this.store.reloadAppointments())).subscribe({
       next: () => this.notifier.success(message),
-      error: (response: HttpErrorResponse) => this.notifier.error(response),
     });
   }
 

@@ -1,0 +1,71 @@
+<dialog
+  appSheet
+  #sheet="sheet"
+  class="calendar"
+  aria-labelledby="calendar-title"
+  (close)="isOpen.set(false)"
+>
+  <header class="sheet-header">
+    <div>
+      <h2 id="calendar-title" tabindex="-1" autofocus>{{ calendars()[shown()].title }}</h2>
+      <p class="soft">{{ text().howFullIs(store.teamLabel()) }}</p>
+    </div>
+    <button
+      class="round"
+      type="button"
+      [disabled]="shown() === 0"
+      [attr.aria-label]="text().previousMonth"
+      (click)="show(0)"
+    >
+      <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button
+      class="round"
+      type="button"
+      [disabled]="shown() === 1"
+      [attr.aria-label]="text().nextMonth"
+      (click)="show(1)"
+    >
+      <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <button class="round" type="button" [attr.aria-label]="text().close" (click)="sheet.close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+
+  <div #months class="months" (scroll)="updateShown()">
+    @for (calendar of calendars(); track calendar.title) {
+      <section [inert]="$index !== shown()">
+        <div class="days" [style.--open-days]="store.hours().openDays.length">
+          @for (name of weekdays(); track name) {
+            <span>{{ name }}</span>
+          }
+          @for (day of calendar.days; track day.date) {
+            <button
+              type="button"
+              [style.grid-column]="day.column"
+              [title]="text().dayFull(day.full, day.free)"
+              [attr.aria-pressed]="day.date === store.date()"
+              [attr.aria-label]="
+                language.date(day.date, { weekday: 'long', day: 'numeric', month: 'long' }) +
+                ', ' +
+                text().dayFull(day.full, day.free)
+              "
+              (click)="pick(day.date)"
+            >
+              <strong>
+                {{ day.number }}
+                @if (day.month) {
+                  <small>{{ day.month }}</small>
+                }
+              </strong>
+              <span class="full-bar"
+                ><i [style.min-width.px]="day.full && 6" [style.width.%]="day.full"></i
+              ></span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</dialog>

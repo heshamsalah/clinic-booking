@@ -12,4 +12,5 @@ public class Appointment
     public Patient Patient { get; set; } = null!;
     public DateTime StartsAt { get; set; }
     public bool IsCancelled { get; set; }
+    public bool HasAttended { get; set; }
 }

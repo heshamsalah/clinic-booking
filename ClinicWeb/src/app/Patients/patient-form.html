@@ -1,42 +1,48 @@
 <form [formGroup]="form" (ngSubmit)="save()">
-  <label class="field">
-    Full name
-    <input
-      formControlName="fullName"
-      maxlength="100"
-      autocomplete="off"
-      [attr.aria-invalid]="!!errorOf('fullName')"
-      aria-describedby="full-name-error"
-    />
-  </label>
-  <p class="error" id="full-name-error">{{ errorOf('fullName') }}</p>
+  <div class="names">
+    @for (name of names(); track name.key) {
+      <div>
+        <label class="field">
+          {{ name.label }}
+          <input
+            [formControlName]="name.key"
+            dir="auto"
+            maxlength="50"
+            autocomplete="off"
+            [autofocus]="name.key === 'firstName'"
+            [placeholder]="name.key === 'secondName' ? text().optional : ''"
+            [attr.aria-invalid]="!!errorOf(name.key)"
+            [attr.aria-describedby]="name.key + '-error'"
+          />
+        </label>
+        <p class="error" [id]="name.key + '-error'">{{ errorOf(name.key) }}</p>
+      </div>
+    }
+  </div>
 
-  <label class="field">
-    Phone (+965)
-    <input
-      formControlName="phone"
-      type="tel"
-      maxlength="8"
-      placeholder="51234567"
-      autocomplete="off"
-      [attr.aria-invalid]="!!errorOf('phone')"
-      aria-describedby="phone-error"
-    />
-  </label>
+  <div class="field">
+    <label for="phone">{{ text().phone }}</label>
+    <div class="phone" dir="ltr">
+      <app-country-picker [country]="country()" (countryChange)="changeCountry($event)" />
+      <input
+        id="phone"
+        formControlName="phone"
+        type="tel"
+        maxlength="20"
+        autocomplete="off"
+        [attr.aria-invalid]="!!errorOf('phone')"
+        aria-describedby="phone-error"
+      />
+    </div>
+  </div>
   <p class="error" id="phone-error">{{ errorOf('phone') }}</p>
 
-  <label class="field">
-    Date of birth
-    <input
-      formControlName="dateOfBirth"
-      type="date"
-      [attr.min]="oldestDate"
-      [attr.max]="today"
-      [attr.aria-invalid]="!!errorOf('dateOfBirth')"
-      aria-describedby="date-of-birth-error"
-    />
-  </label>
-  <p class="error" id="date-of-birth-error">{{ errorOf('dateOfBirth') }}</p>
+  <app-birth-date
+    [class.invalid]="errorOf('dateOfBirth')"
+    [date]="birthDate()"
+    (dateChange)="changeBirthDate($event)"
+  />
+  <p class="error" role="alert">{{ errorOf('dateOfBirth') }}</p>
 
-  <button class="button button-dark" type="submit" [disabled]="isSaving()">Save patient</button>
+  <button class="button" type="submit" [disabled]="isSaving()">{{ text().savePatient }}</button>
 </form>

@@ -1,0 +1,104 @@
+<dialog
+  appSheet
+  #sheet="sheet"
+  class="wide"
+  aria-labelledby="analytics-title"
+  (close)="isOpen.set(false)"
+>
+  <header class="sheet-header">
+    <div>
+      <h2 id="analytics-title" tabindex="-1" autofocus>{{ text().analytics }}</h2>
+      <p class="soft">{{ period() }}</p>
+    </div>
+    <div class="choice">
+      <button type="button" [attr.aria-pressed]="!isMonth()" (click)="isMonth.set(false)">
+        {{ text().week }}
+      </button>
+      <button type="button" [attr.aria-pressed]="isMonth()" (click)="isMonth.set(true)">
+        {{ text().month }}
+      </button>
+    </div>
+    <button class="pill" type="button" [disabled]="!summary()" (click)="exportCsv()">
+      {{ text().exportCsv }}
+    </button>
+    <button class="round" type="button" [attr.aria-label]="text().close" (click)="sheet.close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+
+  @if (request.error()) {
+    <p class="failed" role="alert">
+      {{ text().loadFailed }}
+      <button class="pill" type="button" (click)="request.reload()">{{ text().tryAgain }}</button>
+    </p>
+  }
+
+  @if (summary(); as data) {
+    <dl>
+      @for (tile of tiles(); track tile.name) {
+        <div>
+          <dt>{{ tile.name }}</dt>
+          <dd>{{ digits(tile.value) }}</dd>
+        </div>
+      }
+    </dl>
+
+    <div class="charts">
+      <section class="days">
+        <h3>
+          {{ text().byDay }}
+          @if (isMonth()) {
+            <small>{{ dayRange() }}</small>
+          }
+        </h3>
+        <ol class="columns tracked">
+          @for (day of data.byDay; track day.key) {
+            <li [title]="dayName(day.key) + ': ' + digits(day.booked + ' / ' + day.total)">
+              <div>
+                @if (!isMonth()) {
+                  <span>{{ digits(day.percent + '%') }}</span>
+                }
+                <i [style.--part]="day.percent / 100"></i>
+              </div>
+              <small>{{ dayName(day.key) }}</small>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="professions">
+        <h3>{{ text().bySpecialty }}</h3>
+        <ol class="bars">
+          @for (item of data.bySpecialty; track item.key) {
+            <li [title]="digits(item.booked + ' / ' + item.total)">
+              <span>{{ specialtyName(item.key) }}</span>
+              <i><b [style.width.%]="item.percent"></b></i>
+              <strong>{{ digits(item.percent + '%') }}</strong>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="times">
+        <h3>{{ text().byTime }}</h3>
+        <ol class="columns">
+          @for (time of data.byTime; track time.key) {
+            <li [title]="digits(time.key + ': ' + time.booked)">
+              <div>
+                @if (time.booked === mostAtOnce()) {
+                  <span>{{ digits(time.key) }}</span>
+                  <span>{{ digits(time.booked) }}</span>
+                }
+                <i
+                  [class.most]="time.booked === mostAtOnce()"
+                  [style.--part]="time.booked / mostAtOnce()"
+                ></i>
+              </div>
+              <small>{{ time.key.endsWith('00') ? digits(time.key) : '' }}</small>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+  }
+</dialog>

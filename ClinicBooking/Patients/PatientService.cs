@@ -13,7 +13,7 @@ public class PatientService(ClinicBookingDbContext db, TimeProvider timeProvider
     {
         return await db.Patients
             .OrderBy(patient => patient.FullName)
-            .Select(patient => new PatientDto(patient.Id, patient.FullName, patient.Phone, patient.DateOfBirth))
+            .Select(patient => new PatientDto(patient))
             .ToListAsync();
     }
 
@@ -28,8 +28,11 @@ public class PatientService(ClinicBookingDbContext db, TimeProvider timeProvider
     {
         var patient = new Patient
         {
-            FullName = request.FullName,
-            Phone = request.Phone,
+            FirstName = request.FirstName,
+            SecondName = request.SecondName,
+            LastName = request.LastName,
+            Country = request.Country,
+            Phone = PhoneRules.FindNationalNumber(request.Country, request.Phone) ?? request.Phone,
             DateOfBirth = request.DateOfBirth!.Value
         };
 
@@ -45,6 +48,21 @@ public class PatientService(ClinicBookingDbContext db, TimeProvider timeProvider
             return null;
         }
 
-        return new PatientDto(patient.Id, patient.FullName, patient.Phone, patient.DateOfBirth);
+        return new PatientDto(patient);
+    }
+
+    public async Task<bool> PatientExists(int id)
+    {
+        return await db.Patients.AnyAsync(patient => patient.Id == id);
+    }
+
+    public async Task<bool> RemoveIfNeverBooked(int id)
+    {
+        var removed = await db.Patients
+            .Where(patient => patient.Id == id)
+            .Where(patient => !db.Appointments.Any(appointment => appointment.PatientId == patient.Id))
+            .ExecuteDeleteAsync();
+
+        return removed == 1;
     }
 }

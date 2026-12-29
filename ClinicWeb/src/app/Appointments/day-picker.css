@@ -1,0 +1,98 @@
+nav {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 24px;
+}
+
+.day {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: clamp(58px, 5.4vw, 80px);
+  padding: 8px 4px 12px;
+  border-radius: 20px;
+  color: var(--soft);
+  font-size: clamp(14px, 1.12vw, 16px);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 200ms;
+}
+
+.day:hover {
+  background: var(--fill);
+}
+
+.day strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.day small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.day[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.day[aria-pressed='true'] strong {
+  color: inherit;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  margin: 0 4px;
+  padding: 0 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.icon:hover {
+  background: var(--fill);
+}
+
+@media (min-width: 1101px) {
+  :host-context([dir='rtl']) .day {
+    width: clamp(76px, 6vw, 88px);
+  }
+}
+
+@media (max-width: 1100px) {
+  :host-context([dir='rtl']) .day strong {
+    text-align: center;
+  }
+
+  :host-context([dir='rtl']) .day small {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  nav {
+    justify-content: space-between;
+  }
+
+  .day {
+    width: 52px;
+  }
+
+  .day strong {
+    font-size: 16px;
+  }
+
+  .day small {
+    font-size: 12px;
+  }
+
+  .icon {
+    min-width: 40px;
+    margin: 0;
+    padding: 0 6px;
+  }
+}

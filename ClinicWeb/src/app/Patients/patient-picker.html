@@ -1,0 +1,88 @@
+<div class="heading">
+  <h2>{{ text().patient }}</h2>
+  @if (store.patient()) {
+    <button class="link" type="button" (click)="question.open()">{{ text().remove }}</button>
+  }
+</div>
+@if (store.patient(); as patient) {
+  <div class="chosen">
+    <i class="avatar plain" aria-hidden="true">{{ initialsOf(patient.fullName) }}</i>
+    <p>
+      <strong
+        ><bdi>{{ patient.fullName }}</bdi></strong
+      >
+      <span class="soft">
+        <app-phone-number [country]="patient.country" [phone]="patient.phone" />
+      </span>
+    </p>
+    <button class="round" type="button" [attr.aria-label]="text().change" (click)="pick(null)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  @if (store.patientTimes().length) {
+    <p class="other">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4l9 16H3zM12 10v4M12 17v.01" />
+      </svg>
+      {{ text().alsoAt(store.patientTimes()) }}
+    </p>
+  }
+} @else {
+  <div class="search" appArrowKeys (keydown.escape)="close()">
+    <input
+      #input
+      type="search"
+      autocomplete="off"
+      [placeholder]="text().findPatient"
+      [attr.aria-label]="text().findPatient"
+      [attr.aria-expanded]="isOpen()"
+      [value]="search()"
+      (focus)="isOpen.set(true)"
+      (click)="isOpen.set(true)"
+      (input)="search.set(input.value); isOpen.set(true)"
+      (keydown.enter)="found()[0] && pick(found()[0])"
+    />
+    <button
+      class="round"
+      type="button"
+      [title]="text().addPatient"
+      [attr.aria-label]="text().addPatient"
+      (click)="newPatient.open(search())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+
+    @if (isOpen()) {
+      <div class="results" (mousedown)="$event.preventDefault()">
+        @for (item of found(); track item.id) {
+          <button data-result type="button" (click)="pick(item)">
+            <i class="avatar plain" aria-hidden="true">{{ initialsOf(item.fullName) }}</i>
+            <span>
+              <strong
+                ><bdi>{{ item.fullName }}</bdi></strong
+              >
+              <small><app-phone-number [country]="item.country" [phone]="item.phone" /></small>
+            </span>
+          </button>
+        } @empty {
+          <p class="soft">{{ text().noPatient }}</p>
+        }
+      </div>
+    }
+  </div>
+}
+
+<app-patient-dialog #newPatient (saved)="add($event)" />
+
+<dialog appSheet #question="sheet" class="small" aria-labelledby="remove-title">
+  @if (store.patient(); as patient) {
+    <h2 id="remove-title">{{ text().removeQuestion(patient.fullName) }}</h2>
+    <p class="soft">{{ text().cannotUndo }}</p>
+    <div class="answers">
+      <button class="pill" type="button" (click)="question.close()">{{ text().keep }}</button>
+      <button class="danger" type="button" (click)="question.close(); remove(patient)">
+        {{ text().yesRemove }}
+      </button>
+    </div>
+  }
+</dialog>

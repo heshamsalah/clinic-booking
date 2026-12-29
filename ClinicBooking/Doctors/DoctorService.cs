@@ -9,7 +9,12 @@ public class DoctorService(ClinicBookingDbContext db)
     {
         return await db.Doctors
             .OrderBy(doctor => doctor.Name)
-            .Select(doctor => new DoctorDto(doctor.Id, doctor.Name, doctor.Specialty))
+            .Select(doctor => new DoctorDto(
+                doctor.Id,
+                doctor.Name,
+                doctor.NameArabic,
+                doctor.Specialty,
+                doctor.SpecialtyArabic))
             .ToListAsync();
     }
 }

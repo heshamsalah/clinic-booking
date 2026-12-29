@@ -7,9 +7,6 @@ namespace ClinicBooking.Appointments;
 public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider)
 {
     private const int UniqueConstraintError = 2067;
-    private static readonly TimeSpan SlotLength = TimeSpan.FromMinutes(30);
-    private static readonly TimeSpan OpensAt = TimeSpan.FromHours(8);
-    private static readonly TimeSpan ClosesAt = TimeSpan.FromHours(16);
 
     public async Task<bool> DoctorExists(int doctorId)
     {
@@ -28,9 +25,39 @@ public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider
                 appointment.DoctorId,
                 appointment.PatientId,
                 appointment.Patient.FullName,
+                appointment.Patient.Country,
                 appointment.Patient.Phone,
-                appointment.StartsAt))
+                appointment.StartsAt,
+                appointment.IsCancelled,
+                appointment.HasAttended))
             .ToListAsync();
+    }
+
+    public async Task<List<AppointmentDto>> GetAllAppointments(DateOnly from, DateOnly to)
+    {
+        var start = from.ToDateTime(TimeOnly.MinValue);
+        var end = to.ToDateTime(TimeOnly.MaxValue);
+
+        return await db.Appointments
+            .Where(appointment => appointment.StartsAt >= start && appointment.StartsAt <= end)
+            .OrderBy(appointment => appointment.StartsAt)
+            .ThenBy(appointment => appointment.DoctorId)
+            .Select(appointment => new AppointmentDto(
+                appointment.Id,
+                appointment.DoctorId,
+                appointment.PatientId,
+                appointment.Patient.FullName,
+                appointment.Patient.Country,
+                appointment.Patient.Phone,
+                appointment.StartsAt,
+                appointment.IsCancelled,
+                appointment.HasAttended))
+            .ToListAsync();
+    }
+
+    public DateOnly GetLastBookingDay()
+    {
+        return DateOnly.FromDateTime(timeProvider.GetKuwaitNow()).AddMonths(ClinicHours.MonthsAhead);
     }
 
     public async Task<BookingResult> Book(BookAppointmentRequest request)
@@ -93,24 +120,60 @@ public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider
             doctorId,
             patientId,
             patient.FullName,
+            patient.Country,
             patient.Phone,
-            startsAt));
+            startsAt,
+            newAppointment.IsCancelled,
+            newAppointment.HasAttended));
     }
 
-    public async Task<bool> Cancel(int id)
+    public async Task<BookingResult> Cancel(int id)
     {
-        var appointment = await db.Appointments
-            .FirstOrDefaultAsync(appointment => appointment.Id == id && !appointment.IsCancelled);
-
+        var appointment = await FindActive(id);
         if (appointment is null)
         {
-            return false;
+            return BookingResult.Fail(BookingError.NotFound, "Appointment not found.");
+        }
+
+        if (appointment.HasAttended)
+        {
+            return BookingResult.Fail(BookingError.Invalid, "The patient attended, so it cannot be cancelled.");
+        }
+
+        if (appointment.StartsAt + ClinicHours.SlotLength <= timeProvider.GetKuwaitNow())
+        {
+            return BookingResult.Fail(BookingError.Invalid, "A finished appointment cannot be cancelled.");
         }
 
         appointment.IsCancelled = true;
         await db.SaveChangesAsync();
 
-        return true;
+        return BookingResult.Success();
+    }
+
+    public async Task<BookingResult> SetAttended(int id, bool hasAttended)
+    {
+        var appointment = await FindActive(id);
+        if (appointment is null)
+        {
+            return BookingResult.Fail(BookingError.NotFound, "Appointment not found.");
+        }
+
+        if (appointment.StartsAt.Date > timeProvider.GetKuwaitNow().Date)
+        {
+            return BookingResult.Fail(BookingError.Invalid, "The day of this appointment has not come yet.");
+        }
+
+        appointment.HasAttended = hasAttended;
+        await db.SaveChangesAsync();
+
+        return BookingResult.Success();
+    }
+
+    private async Task<Appointment?> FindActive(int id)
+    {
+        return await db.Appointments
+            .FirstOrDefaultAsync(appointment => appointment.Id == id && !appointment.IsCancelled);
     }
 
     private string? FindTimeProblem(DateTime startsAt)
@@ -120,24 +183,29 @@ public class BookingService(ClinicBookingDbContext db, TimeProvider timeProvider
             return "Send the start time as Kuwait time, without a time zone.";
         }
 
-        if (startsAt.TimeOfDay.Ticks % SlotLength.Ticks != 0)
+        if (startsAt.TimeOfDay.Ticks % ClinicHours.SlotLength.Ticks != 0)
         {
             return "Appointments must start on the hour or half hour.";
         }
 
-        if (startsAt.DayOfWeek is DayOfWeek.Friday or DayOfWeek.Saturday)
+        if (!ClinicHours.IsOpenOn(startsAt.DayOfWeek))
         {
             return "The clinic is closed on Friday and Saturday.";
         }
 
-        if (startsAt.TimeOfDay < OpensAt || startsAt.TimeOfDay >= ClosesAt)
+        if (startsAt.TimeOfDay < ClinicHours.OpensAt || startsAt.TimeOfDay >= ClinicHours.ClosesAt)
         {
-            return "The clinic is open from 8:00 to 16:00.";
+            return $"The clinic is open from {ClinicHours.OpensAt:h\\:mm} to {ClinicHours.ClosesAt:h\\:mm}.";
         }
 
         if (startsAt < timeProvider.GetKuwaitNow())
         {
             return "You cannot book a time in the past.";
+        }
+
+        if (DateOnly.FromDateTime(startsAt) > GetLastBookingDay())
+        {
+            return $"You can only book up to {ClinicHours.MonthsAhead} months ahead.";
         }
 
         return null;

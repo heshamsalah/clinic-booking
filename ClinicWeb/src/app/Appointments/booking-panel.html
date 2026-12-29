@@ -1,0 +1,46 @@
+<section class="glass" [attr.aria-label]="text().book">
+  <div>
+    <h2>{{ text().newBooking }}</h2>
+    @for (time of [store.slot()?.time]; track time) {
+      <p class="time">{{ digits(time ?? '–') }}</p>
+    }
+    <p class="soft">{{ day() }}</p>
+  </div>
+
+  <div class="doctors">
+    <div class="heading">
+      <h2>{{ text().doctor }}</h2>
+      @if (shown().hasMore) {
+        <button class="link" type="button" (click)="showMore()">{{ text().more }}</button>
+      }
+    </div>
+    @for (doctor of shown().doctors; track doctor.id) {
+      <button
+        class="doctor"
+        type="button"
+        [attr.aria-pressed]="doctor.id === doctorId()"
+        (click)="pickDoctor(doctor.id)"
+      >
+        <i class="avatar" aria-hidden="true">{{ initialsOf(doctor.name) }}</i>
+        <span>{{ doctor.name }}</span>
+        @if (doctor.id === doctorId()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+        }
+      </button>
+    } @empty {
+      <p class="soft">{{ text().nobodyFree }}</p>
+    }
+  </div>
+
+  <app-patient-picker />
+
+  <button
+    class="button"
+    type="button"
+    [class.waiting]="!store.patient() && store.slot()"
+    [disabled]="!store.slot() || (!!store.patient() && !canBook())"
+    (click)="store.patient() ? book() : patientPicker().focus()"
+  >
+    {{ store.slot() ? text().bookAt(store.slot()!.time) : text().book }}
+  </button>
+</section>

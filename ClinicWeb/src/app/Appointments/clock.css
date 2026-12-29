@@ -1,0 +1,167 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+.dial {
+  --size: min(100cqw, 100cqh);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+
+.face,
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+svg {
+  scale: 0.92;
+  stroke: none;
+  stroke-linecap: butt;
+}
+
+.part {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 18;
+}
+
+.free {
+  stroke: var(--few);
+  cursor: pointer;
+  transition: stroke 400ms;
+}
+
+.free.many {
+  stroke: var(--many);
+}
+
+.part.selected {
+  stroke: var(--accent);
+  stroke-width: 22;
+}
+
+.count {
+  fill: var(--ink);
+  font-weight: 650;
+  text-anchor: middle;
+  font-size: 9.2px;
+  pointer-events: none;
+}
+
+.count.selected {
+  fill: var(--on-accent);
+}
+
+.count.full {
+  fill: var(--soft);
+}
+
+.closed {
+  fill: var(--soft);
+  opacity: 0.45;
+}
+
+.legend {
+  position: absolute;
+  top: 79%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  font-size: clamp(15px, calc(var(--size) * 0.031), 21px);
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.legend b {
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+.legend[dir='rtl'] b {
+  margin-bottom: 8px;
+}
+
+.tick {
+  stroke: var(--soft);
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.hand {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 2.6;
+  transform-origin: 0 0;
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.hour-hand {
+  stroke-width: 4;
+}
+
+.pin {
+  fill: var(--sheet);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(44px, calc(var(--size) * 0.11), 66px);
+  height: 36px;
+  border-radius: 18px;
+  font-size: clamp(13.5px, calc(var(--size) * 0.036), 18px);
+  font-weight: 600;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--size) * -0.428))
+    rotate(calc(-1 * var(--angle)));
+  transition: background 200ms;
+}
+
+:host-context([dir='rtl']) .time {
+  font-size: clamp(11.5px, calc(var(--size) * 0.028), 18px);
+}
+
+.time:not([aria-pressed='true']):hover:enabled {
+  background: var(--fill);
+}
+
+.time.full {
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.time:disabled {
+  color: var(--soft);
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.time[aria-pressed='true'] {
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@container (max-width: 540px) or (max-height: 540px) {
+  svg {
+    scale: 0.85;
+  }
+
+  .count {
+    font-size: 10px;
+  }
+}

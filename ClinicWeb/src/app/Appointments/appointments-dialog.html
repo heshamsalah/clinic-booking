@@ -1,0 +1,107 @@
+<dialog appSheet #sheet="sheet" class="wide" aria-labelledby="appointments-title">
+  <header class="sheet-header">
+    <div>
+      <h2 id="appointments-title">{{ text().appointments }}</h2>
+      <p class="soft">{{ day() }}</p>
+    </div>
+    <div class="choice">
+      <button type="button" [attr.aria-pressed]="!showsEveryone()" (click)="showEveryone(false)">
+        {{ store.teamLabel() }}
+      </button>
+      <button type="button" [attr.aria-pressed]="showsEveryone()" (click)="showEveryone(true)">
+        {{ text().allProfessions }}
+      </button>
+    </div>
+    <input
+      type="search"
+      autofocus
+      autocomplete="off"
+      [placeholder]="text().findAppointment"
+      [attr.aria-label]="text().findAppointment"
+      [value]="search()"
+      (input)="find($any($event.target).value)"
+    />
+    <button class="round" type="button" [attr.aria-label]="text().close" (click)="sheet.close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+
+  <ul>
+    @for (row of shown().rows; track row.id) {
+      @if (cancelling() === row.id) {
+        <li class="question">
+          <strong class="time">{{ digits(row.time) }}</strong>
+          <strong>{{ text().cancelQuestion(row.patientName) }}</strong>
+          <button class="link" type="button" (click)="cancelling.set(null)">
+            {{ text().keep }}
+          </button>
+          <button class="danger" type="button" (click)="cancel(row.id)">
+            {{ text().yesCancel }}
+          </button>
+        </li>
+      } @else {
+        <li>
+          <strong class="time">{{ digits(row.time) }}</strong>
+          <strong class="patient"
+            ><bdi>{{ row.patientName }}</bdi></strong
+          >
+          <span class="soft phone"
+            ><app-phone-number [country]="row.patientCountry" [phone]="row.patientPhone"
+          /></span>
+          <span class="doctor">
+            {{ row.doctorName }}
+            @if (showsEveryone()) {
+              <small>{{ row.specialty }}</small>
+            }
+          </span>
+          <span class="actions">
+            @if (row.hasDayCome) {
+              <button
+                class="attended"
+                type="button"
+                [attr.aria-pressed]="row.hasAttended"
+                (click)="setAttended(row.id, row.patientName, !row.hasAttended)"
+              >
+                @if (row.hasAttended) {
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+                }
+                {{ text().attended }}
+              </button>
+            }
+            @if (!row.isFinished && !row.hasAttended) {
+              <button
+                class="cancel"
+                type="button"
+                [attr.aria-label]="text().cancelQuestion(row.patientName)"
+                (click)="cancelling.set(row.id)"
+              >
+                {{ text().cancel }}
+              </button>
+            }
+          </span>
+        </li>
+      }
+    } @empty {
+      <li class="soft">
+        <span>{{ text().noAppointments }}</span>
+      </li>
+    }
+  </ul>
+
+  <footer>
+    <button class="pill" type="button" [disabled]="shown().from <= 1" (click)="movePage(-1)">
+      {{ text().earlier }}
+    </button>
+    @if (shown().total) {
+      <span class="soft">{{ text().range(shown().from, shown().to, shown().total) }}</span>
+    }
+    <button
+      class="pill"
+      type="button"
+      [disabled]="shown().to >= shown().total"
+      (click)="movePage(1)"
+    >
+      {{ text().later }}
+    </button>
+  </footer>
+</dialog>

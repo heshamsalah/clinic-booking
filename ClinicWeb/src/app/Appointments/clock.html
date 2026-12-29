@@ -1,0 +1,64 @@
+<div class="dial" dir="ltr">
+  <div class="face glass"></div>
+
+  <svg viewBox="-100 -100 200 200" aria-hidden="true">
+    @for (slot of slots(); track slot.time) {
+      <path class="part" [attr.d]="slot.arc" />
+      @if (!slot.isPast && slot.free && store.isLoaded()) {
+        <path
+          class="part free"
+          [class.many]="slot.free > 1"
+          [class.selected]="slot.isSelected"
+          [attr.d]="slot.arc"
+          (click)="store.selectTime(slot.time)"
+        />
+      }
+      @if (!slot.isPast && store.isLoaded()) {
+        <text
+          class="count"
+          [class.selected]="slot.isSelected && slot.free"
+          [class.full]="!slot.free"
+          [attr.x]="slot.label.x"
+          [attr.y]="slot.label.y + 3.2"
+        >
+          {{ slot.free ? digits(slot.free) : '–' }}
+        </text>
+      }
+    }
+    @for (dot of closedDots(); track dot.x) {
+      <circle class="closed" r="1.3" [attr.cx]="dot.x" [attr.cy]="dot.y" />
+    }
+    @for (tick of ticks; track tick) {
+      <path class="tick" [attr.d]="tick" />
+    }
+    <path
+      class="hand hour-hand"
+      d="M0 0V-24"
+      [style.transform]="'rotate(' + hourAngle() + 'deg)'"
+    />
+    <path class="hand" d="M0 0V-34" [style.transform]="'rotate(' + minuteAngle() + 'deg)'" />
+    <circle class="pin" r="3" />
+  </svg>
+
+  @if (store.slot(); as slot) {
+    <p class="legend" [dir]="language.code() === 'ar' ? 'rtl' : 'ltr'">
+      <b>{{ digits(slot.free) }}</b>
+      {{ text().freeDoctors(slot.free) }}
+    </p>
+  }
+
+  @for (slot of slots(); track slot.time) {
+    <button
+      class="time"
+      [class.full]="!slot.free && store.isLoaded()"
+      type="button"
+      [style.--angle]="slot.angle + 'deg'"
+      [disabled]="slot.isPast"
+      [attr.aria-pressed]="slot.isSelected"
+      [attr.aria-label]="digits(slot.time) + ', ' + text().doctorsFree(slot.free, slot.total)"
+      (click)="store.selectTime(slot.time)"
+    >
+      {{ digits(slot.time) }}
+    </button>
+  }
+</div>

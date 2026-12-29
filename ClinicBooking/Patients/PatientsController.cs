@@ -31,4 +31,22 @@ public class PatientsController(PatientService patientService) : ControllerBase
 
         return CreatedAtAction(nameof(GetPatients), patient);
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> RemovePatient(int id)
+    {
+        if (!await patientService.PatientExists(id))
+        {
+            return Problem(detail: "Patient not found.", statusCode: StatusCodes.Status404NotFound);
+        }
+
+        if (!await patientService.RemoveIfNeverBooked(id))
+        {
+            return Problem(
+                detail: "This patient has appointments, so they cannot be removed.",
+                statusCode: StatusCodes.Status409Conflict);
+        }
+
+        return NoContent();
+    }
 }

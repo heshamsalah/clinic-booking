@@ -32,8 +32,8 @@ public class BookingServiceTests : IDisposable
         _db = new ClinicBookingDbContext(options);
         _db.Database.EnsureCreated();
         _db.Patients.AddRange(
-            new Patient { Id = Patient, FullName = "Ali", Phone = "51234567", DateOfBirth = new DateOnly(1990, 5, 1) },
-            new Patient { Id = OtherPatient, FullName = "Mona", Phone = "61234567", DateOfBirth = new DateOnly(1992, 5, 1) });
+            new Patient { Id = Patient, FirstName = "Ali", LastName = "Hassan", Phone = "51234567", DateOfBirth = new DateOnly(1990, 5, 1) },
+            new Patient { Id = OtherPatient, FirstName = "Mona", LastName = "Salem", Phone = "61234567", DateOfBirth = new DateOnly(1992, 5, 1) });
         _db.SaveChanges();
 
         _service = new BookingService(_db, new FakeClock(SundayNineInKuwait));
@@ -50,6 +50,16 @@ public class BookingServiceTests : IDisposable
         return _service.Book(new BookAppointmentRequest(doctorId, patientId, startsAt));
     }
 
+    private async Task<Appointment> AddAppointment(DateTime startsAt)
+    {
+        var appointment = new Appointment { DoctorId = Doctor, PatientId = Patient, StartsAt = startsAt };
+
+        _db.Appointments.Add(appointment);
+        await _db.SaveChangesAsync();
+
+        return appointment;
+    }
+
     [Theory]
     [InlineData("2026-12-27T09:00:00")]
     [InlineData("2026-12-28T08:00:00")]
@@ -60,7 +70,8 @@ public class BookingServiceTests : IDisposable
         var result = await Book(Doctor, Patient, DateTime.Parse(startsAt));
 
         Assert.Null(result.Error);
-        Assert.Equal("Ali", result.Appointment!.PatientName);
+        Assert.Equal("Ali Hassan", result.Appointment!.PatientName);
+        Assert.Equal("KW", result.Appointment.PatientCountry);
         Assert.Equal("51234567", result.Appointment.PatientPhone);
         Assert.Equal(1, await _db.Appointments.CountAsync());
     }
@@ -154,24 +165,72 @@ public class BookingServiceTests : IDisposable
         var cancelled = await _service.Cancel(booked.Appointment!.Id);
         var bookedAgain = await Book(Doctor, Patient, FreeSlot);
 
-        Assert.True(cancelled);
+        Assert.Null(cancelled.Error);
         Assert.Null(bookedAgain.Error);
         Assert.Equal(2, await _db.Appointments.CountAsync());
     }
 
     [Fact]
-    public async Task Cancel_UnknownAppointment_ReturnsFalse()
+    public async Task Cancel_UnknownAppointment_IsNotFound()
     {
-        Assert.False(await _service.Cancel(UnknownId));
+        Assert.Equal(BookingError.NotFound, (await _service.Cancel(UnknownId)).Error);
     }
 
     [Fact]
-    public async Task Cancel_Twice_ReturnsFalse()
+    public async Task Cancel_Twice_IsNotFound()
     {
         var booked = await Book(Doctor, Patient, FreeSlot);
         await _service.Cancel(booked.Appointment!.Id);
 
-        Assert.False(await _service.Cancel(booked.Appointment.Id));
+        Assert.Equal(BookingError.NotFound, (await _service.Cancel(booked.Appointment.Id)).Error);
+    }
+
+    [Theory]
+    [InlineData("2027-02-25T10:00:00", null)]
+    [InlineData("2027-02-28T10:00:00", BookingError.Invalid)]
+    [InlineData("2099-01-05T10:00:00", BookingError.Invalid)]
+    public async Task Book_UpToTwoMonthsAhead(string startsAt, BookingError? expected)
+    {
+        Assert.Equal(expected, (await Book(Doctor, Patient, DateTime.Parse(startsAt))).Error);
+    }
+
+    [Theory]
+    [InlineData("2026-12-27T08:00:00", BookingError.Invalid)]
+    [InlineData("2026-12-27T08:30:00", BookingError.Invalid)]
+    [InlineData("2026-12-27T09:00:00", null)]
+    public async Task Cancel_OnlyBeforeTheAppointmentEnds(string startsAt, BookingError? expected)
+    {
+        var appointment = await AddAppointment(DateTime.Parse(startsAt));
+
+        Assert.Equal(expected, (await _service.Cancel(appointment.Id)).Error);
+    }
+
+    [Theory]
+    [InlineData("2026-12-24T10:00:00", null)]
+    [InlineData("2026-12-27T08:00:00", null)]
+    [InlineData("2026-12-27T15:30:00", null)]
+    [InlineData("2026-12-28T08:00:00", BookingError.Invalid)]
+    public async Task SetAttended_WorksFromTheDayOfTheAppointment(string startsAt, BookingError? expected)
+    {
+        var appointment = await AddAppointment(DateTime.Parse(startsAt));
+
+        var result = await _service.SetAttended(appointment.Id, true);
+
+        Assert.Equal(expected, result.Error);
+        Assert.Equal(expected is null, appointment.HasAttended);
+    }
+
+    [Fact]
+    public async Task SetAttended_StopsCancellingUntilItIsUndone()
+    {
+        var appointment = await AddAppointment(new DateTime(2026, 12, 27, 10, 0, 0));
+
+        await _service.SetAttended(appointment.Id, true);
+        Assert.Equal(BookingError.Invalid, (await _service.Cancel(appointment.Id)).Error);
+
+        await _service.SetAttended(appointment.Id, false);
+        Assert.Null((await _service.Cancel(appointment.Id)).Error);
+        Assert.Equal(BookingError.NotFound, (await _service.SetAttended(appointment.Id, true)).Error);
     }
 
     [Fact]
@@ -189,5 +248,31 @@ public class BookingServiceTests : IDisposable
         Assert.Equal(FreeSlot, only.StartsAt);
         Assert.Equal(Patient, only.PatientId);
         Assert.Equal("51234567", only.PatientPhone);
+    }
+
+    [Fact]
+    public async Task GetAllAppointments_ShowsEveryDoctorInTheRangeWithCancelledOnesMarked()
+    {
+        await Book(Doctor, Patient, FreeSlot);
+        await Book(OtherDoctor, OtherPatient, FreeSlot.AddDays(1));
+        await Book(Doctor, Patient, FreeSlot.AddDays(2));
+        var toCancel = await Book(OtherDoctor, OtherPatient, FreeSlot.AddHours(1));
+        await _service.Cancel(toCancel.Appointment!.Id);
+
+        var firstDay = DateOnly.FromDateTime(FreeSlot);
+        var appointments = await _service.GetAllAppointments(firstDay, firstDay.AddDays(1));
+
+        Assert.Equal(
+            [FreeSlot, FreeSlot.AddHours(1), FreeSlot.AddDays(1)],
+            appointments.Select(appointment => appointment.StartsAt));
+        Assert.Equal([false, true, false], appointments.Select(appointment => appointment.IsCancelled));
+    }
+
+    [Fact]
+    public async Task NewDatabase_HasFourDoctorsAndFourPatients()
+    {
+        Assert.Equal(4, await _db.Doctors.CountAsync());
+        Assert.Equal(4, await _db.Patients.CountAsync(patient => patient.Id <= 4));
+        Assert.Empty(await _db.Appointments.ToListAsync());
     }
 }

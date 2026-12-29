@@ -25,7 +25,10 @@ public class InvalidJsonErrorsTests
     }
 
     [Theory]
-    [InlineData("""{ "fullName": 5 }""", "FullName", "Full name is invalid.")]
+    [InlineData("""{ "firstName": 5 }""", "FirstName", "First name is invalid.")]
+    [InlineData("""{ "secondName": 5 }""", "SecondName", "Second name is invalid.")]
+    [InlineData("""{ "lastName": 5 }""", "LastName", "Last name is invalid.")]
+    [InlineData("""{ "country": 965 }""", "Country", "Country is invalid.")]
     [InlineData("""{ "phone": 51234567 }""", "Phone", "Phone is invalid.")]
     [InlineData("""{ "dateOfBirth": "" }""", "DateOfBirth", "Please enter a valid date of birth.")]
     [InlineData("""{ "dateOfBirth": "xx" }""", "DateOfBirth", "Please enter a valid date of birth.")]

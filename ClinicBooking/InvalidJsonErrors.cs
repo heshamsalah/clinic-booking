@@ -9,12 +9,15 @@ public static class InvalidJsonErrors
         ["$.doctorId"] = ("DoctorId", "Doctor is invalid."),
         ["$.patientId"] = ("PatientId", "Patient is invalid."),
         ["$.startsAt"] = ("StartsAt", "Please enter a valid start time."),
-        ["$.fullName"] = ("FullName", "Full name is invalid."),
+        ["$.firstName"] = ("FirstName", "First name is invalid."),
+        ["$.secondName"] = ("SecondName", "Second name is invalid."),
+        ["$.lastName"] = ("LastName", "Last name is invalid."),
+        ["$.country"] = ("Country", "Country is invalid."),
         ["$.phone"] = ("Phone", "Phone is invalid."),
         ["$.dateOfBirth"] = ("DateOfBirth", "Please enter a valid date of birth.")
     };
 
-    public static void Replace(ModelStateDictionary modelState)
+    public static void Replace(ModelStateDictionary modelState) //.NET's list of errors for one request:
     {
         modelState.Remove("request");
 

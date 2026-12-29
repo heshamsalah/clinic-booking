@@ -1,10 +1,34 @@
 form {
+  position: relative;
   display: grid;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.phone {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+app-birth-date.invalid {
+  --line: var(--danger);
 }
 
 .error {
   min-height: 20px;
-  margin: 2px 0 4px;
+  margin: 4px 0 14px;
   color: var(--danger);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .names {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,9 +1,7 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Language } from '../Shared/language';
-import { Notifier } from '../Shared/notifier';
 import { BirthDate } from './birth-date';
 import { KUWAIT, readPhone } from './countries';
 import { CountryPicker } from './country-picker';
@@ -21,7 +19,6 @@ type FieldName = 'firstName' | 'secondName' | 'lastName' | 'phone' | 'dateOfBirt
 })
 export class PatientForm {
   private readonly patientService = inject(PatientService);
-  private readonly notifier = inject(Notifier);
   private readonly language = inject(Language);
 
   readonly saved = output<Patient>();
@@ -94,7 +91,6 @@ export class PatientForm {
       .pipe(finalize(() => this.isSaving.set(false)))
       .subscribe({
         next: (added) => this.saved.emit(added),
-        error: (response: HttpErrorResponse) => this.notifier.error(response),
       });
   }
 

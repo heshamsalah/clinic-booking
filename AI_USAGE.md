@@ -26,6 +26,7 @@ I wrote the spec in `CLAUDE.md`. For each part, the AI suggested a plan, I appro
 - Built the first version from my design, then the new one-page version
 - Made pictures of many designs for me to choose from
 - Added search, Arabic, dark mode, analytics and the CSV file
+- Added an interceptor that shows the error message when a save fails, instead of repeating the code in 4 files
 
 **What I did**
 
@@ -34,6 +35,7 @@ I wrote the spec in `CLAUDE.md`. For each part, the AI suggested a plan, I appro
 - Decided on one page without scrolling, doctors by profession, the calendar and the blue bars
 - Chose the font, and asked for Arabic digits and a logo
 - Found display problems, like the cut-off panel on my screen
+- Asked about interceptors, and approved using one for the error messages
 
 ## Patients
 
@@ -58,6 +60,5 @@ I wrote the spec in `CLAUDE.md`. For each part, the AI suggested a plan, I appro
 
 **What I did**
 
-- Reviewed the booking tests line by line
 - Asked the AI to look for bugs and wrong logic
 - Decided to add Docker, and ran the app in it

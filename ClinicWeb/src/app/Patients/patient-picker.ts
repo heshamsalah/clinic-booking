@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { ArrowKeys } from '../Search/arrow-keys';
 import { findPatients, initialsOf } from '../Search/search';
@@ -58,7 +57,6 @@ export class PatientPicker {
         this.notifier.success(this.text().removed(patient.fullName));
         this.store.showPatient(null);
       },
-      error: (response: HttpErrorResponse) => this.notifier.error(response),
     });
   }
 

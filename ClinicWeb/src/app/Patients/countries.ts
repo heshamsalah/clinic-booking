@@ -26,6 +26,10 @@ export function formatPhone(phone: string, country: string): string {
   return number?.formatInternational() ?? `+${dialCodeOf(country)} ${phone}`;
 }
 
-export function countryOf(phone: string): string {
-  return parsePhoneNumberFromString(phone)?.country ?? KUWAIT;
+export function readPhone(text: string): { country: string; phone: string } {
+  const number = parsePhoneNumberFromString(text);
+
+  return number?.country
+    ? { country: number.country, phone: number.nationalNumber }
+    : { country: KUWAIT, phone: text };
 }

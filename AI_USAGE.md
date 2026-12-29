@@ -21,8 +21,6 @@ I wrote the spec in `CLAUDE.md`. For each part, the AI suggested a plan, I appro
 
 ## Frontend
 
-I am new to Angular, so the AI wrote most of this code.
-
 **What the AI did**
 
 - Built the first version from my design, then the new one-page version

@@ -18,20 +18,21 @@ h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 22px;
+  font-size: 24px;
+  font-weight: 500;
 }
 
 .logo {
-  width: 40px;
-  height: 40px;
-  fill: var(--accent);
+  width: 42px;
+  height: 42px;
+  fill: currentColor;
   stroke: none;
 }
 
-.logo .hands {
+.logo circle {
   fill: none;
-  stroke: var(--on-accent);
-  stroke-width: 5;
+  stroke: currentColor;
+  stroke-width: 2.4;
 }
 
 .focused {

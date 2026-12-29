@@ -1,4 +1,4 @@
-import { COUNTRIES, countryOf, dialCodeOf, flagOf, formatPhone } from './countries';
+import { COUNTRIES, dialCodeOf, flagOf, formatPhone, readPhone } from './countries';
 
 describe('countries', () => {
   it('has a code and a flag for every country', () => {
@@ -8,8 +8,8 @@ describe('countries', () => {
   });
 
   it('finds the country of a phone with its key', () => {
-    expect(countryOf('+966512345678')).toBe('SA');
-    expect(countryOf('51234567')).toBe('KW');
+    expect(readPhone('+966512345678')).toEqual({ country: 'SA', phone: '512345678' });
+    expect(readPhone('51234567')).toEqual({ country: 'KW', phone: '51234567' });
   });
 
   it.each([

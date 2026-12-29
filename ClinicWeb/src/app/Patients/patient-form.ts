@@ -5,7 +5,7 @@ import { finalize } from 'rxjs';
 import { Language } from '../Shared/language';
 import { Notifier } from '../Shared/notifier';
 import { BirthDate } from './birth-date';
-import { KUWAIT, countryOf } from './countries';
+import { KUWAIT, readPhone } from './countries';
 import { CountryPicker } from './country-picker';
 import { Patient } from './patient';
 import { PatientService } from './patient-service';
@@ -48,9 +48,9 @@ export class PatientForm {
 
   start(search: string): void {
     const words = search.trim().split(/\s+/);
-    const phone = cleanPhone(search);
-    const isPhone = /^\+?\d+$/.test(phone);
-    const country = countryOf(phone);
+    const typed = cleanPhone(search);
+    const isPhone = /^\+?\d+$/.test(typed);
+    const { country, phone } = readPhone(typed);
 
     this.form.reset(
       isPhone

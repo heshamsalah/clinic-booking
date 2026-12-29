@@ -86,7 +86,9 @@
             <li [title]="digits(time.key + ': ' + time.booked)">
               <div>
                 @if (time.booked === mostAtOnce()) {
-                  <span>{{ digits(time.key) }}</span>
+                  @if (data.byTime[$index - 1]?.booked !== mostAtOnce()) {
+                    <span>{{ digits(time.key) }}</span>
+                  }
                   <span>{{ digits(time.booked) }}</span>
                 }
                 <i

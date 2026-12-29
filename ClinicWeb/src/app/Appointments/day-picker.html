@@ -1,0 +1,44 @@
+<nav class="glass" [attr.aria-label]="text().days">
+  @if (isAhead()) {
+    <button class="icon" type="button" (click)="store.showFrom(null)">{{ text().today }}</button>
+  }
+  @for (day of days(); track day.date) {
+    <button
+      class="day"
+      type="button"
+      [attr.aria-pressed]="day.date === store.date()"
+      (click)="store.selectDate(day.date)"
+    >
+      <span>{{ day.name }}</span>
+      <strong>
+        {{ day.number }}
+        <small>{{ day.month }}</small>
+      </strong>
+      <span
+        class="full-bar"
+        role="img"
+        [title]="text().dayFull(day.full, day.free)"
+        [attr.aria-label]="text().dayFull(day.full, day.free)"
+      >
+        <i
+          [style.min-width.px]="day.full && 6"
+          [style.width.%]="store.isLoaded() ? day.full : 0"
+        ></i>
+      </span>
+    </button>
+  }
+  <button
+    class="icon"
+    type="button"
+    [attr.aria-label]="text().calendar"
+    [title]="text().calendar"
+    (click)="calendar.open()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 9h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"
+      />
+    </svg>
+  </button>
+</nav>
+<app-day-calendar #calendar />

@@ -1,0 +1,66 @@
+:host {
+  display: grid;
+  min-height: 0;
+}
+
+nav {
+  display: grid;
+  align-content: start;
+  gap: clamp(1px, calc(3.2vh - 18px), 12px);
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(6px, 2vh, 18px) clamp(6px, 1.2vh, 14px);
+}
+
+p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px clamp(4px, 1vh, 10px);
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 16px;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: clamp(32px, 4.9vh, 50px);
+  padding: 0 15px;
+  border-radius: 25px;
+  white-space: nowrap;
+  transition: background 200ms;
+}
+
+button:not([aria-pressed='true']):hover {
+  background: var(--fill);
+}
+
+small {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--pale);
+  color: var(--on-pale);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.none {
+  background: none;
+  color: var(--soft);
+}
+
+[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+[aria-pressed='true'] small {
+  background: color-mix(in srgb, var(--on-accent) 22%, transparent);
+  color: inherit;
+}

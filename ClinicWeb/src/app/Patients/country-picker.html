@@ -1,0 +1,48 @@
+<button
+  #button
+  class="chosen"
+  type="button"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-label]="text().country + ', +' + dialCodeOf(country())"
+  (click)="open()"
+>
+  <span class="flag" aria-hidden="true">{{ flagOf(country()) }}</span>
+  <bdo dir="ltr">+{{ digits(dialCodeOf(country())) }}</bdo>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+</button>
+
+@if (isOpen()) {
+  <div class="list" appArrowKeys (keydown.escape)="close($event)">
+    <div class="top">
+      <input
+        #input
+        type="search"
+        autocomplete="off"
+        [placeholder]="text().findCountry"
+        [attr.aria-label]="text().findCountry"
+        [value]="search()"
+        (input)="search.set(input.value)"
+        (keydown.enter)="$event.preventDefault(); pick(found()[0]?.code)"
+      />
+      <button class="round" type="button" [attr.aria-label]="text().close" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div class="countries">
+      @for (item of found(); track item.code) {
+        <button
+          data-result
+          type="button"
+          [attr.aria-pressed]="item.code === country()"
+          (click)="pick(item.code)"
+        >
+          <span class="flag" aria-hidden="true">{{ item.flag }}</span>
+          <span>{{ item.name }}</span>
+          <bdo class="soft" dir="ltr">+{{ digits(item.dialCode) }}</bdo>
+        </button>
+      } @empty {
+        <p class="soft">{{ text().noCountry }}</p>
+      }
+    </div>
+  </div>
+}

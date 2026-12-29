@@ -1,0 +1,73 @@
+dialog {
+  width: min(480px, 94vw);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(var(--open-days), 1fr);
+  gap: 6px;
+}
+
+.days > span {
+  color: var(--soft);
+  font-size: 15px;
+  text-align: center;
+}
+
+.days button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  height: clamp(48px, 8vh, 60px);
+  border-radius: 18px;
+  background: var(--fill);
+  line-height: 1.25;
+}
+
+.days button:not([aria-pressed='true']):hover {
+  background: var(--track);
+}
+
+.days strong {
+  font-size: 18px;
+  line-height: 23px;
+}
+
+.days [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.days strong small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sheet-header {
+  grid-template-columns: 1fr 44px 44px 44px;
+  gap: 8px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+.months {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.months section {
+  scroll-snap-align: start;
+}
+
+.full-bar {
+  width: 72%;
+}

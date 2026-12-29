@@ -1,0 +1,76 @@
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--fill);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.chosen .flag {
+  font-size: 20px;
+}
+
+.chosen svg {
+  width: 16px;
+  height: 16px;
+}
+
+.list {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 10px;
+  padding: 3px 3px 0;
+}
+
+.countries {
+  overflow-y: auto;
+}
+
+.countries p {
+  padding: 12px;
+}
+
+.countries button {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 16px;
+  content-visibility: auto;
+}
+
+.countries .flag {
+  font-size: 22px;
+}
+
+.countries button:hover,
+.countries button:focus-visible {
+  background: var(--track);
+}
+
+.countries button:focus-visible {
+  outline-offset: -3px;
+}
+
+.countries [aria-pressed='true'] {
+  font-weight: 650;
+}

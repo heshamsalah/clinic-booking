@@ -1,0 +1,32 @@
+<fieldset>
+  <legend>{{ text().dateOfBirth }}</legend>
+  <input
+    inputmode="numeric"
+    maxlength="2"
+    autocomplete="off"
+    [placeholder]="text().dayLabel"
+    [attr.aria-label]="text().dayLabel"
+    [value]="digits(parts().day)"
+    (change)="change('day', $any($event.target).value)"
+  />
+  <select
+    [attr.aria-label]="text().monthLabel"
+    (change)="change('month', $any($event.target).value)"
+  >
+    <option value="" [selected]="!parts().month">{{ text().monthLabel }}</option>
+    @for (month of months(); track month.value) {
+      <option [value]="month.value" [selected]="month.value === parts().month">
+        {{ month.name }}
+      </option>
+    }
+  </select>
+  <input
+    inputmode="numeric"
+    maxlength="4"
+    autocomplete="off"
+    [placeholder]="text().yearLabel"
+    [attr.aria-label]="text().yearLabel"
+    [value]="digits(parts().year)"
+    (change)="change('year', $any($event.target).value)"
+  />
+</fieldset>

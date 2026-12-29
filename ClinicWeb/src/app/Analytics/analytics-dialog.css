@@ -1,0 +1,203 @@
+.sheet-header {
+  grid-template-columns: 1fr auto auto 44px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+dl div {
+  padding: clamp(6px, 1.2vh, 12px) 16px;
+  border-radius: 20px;
+  background: var(--fill);
+}
+
+dt {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+dd {
+  margin: 0;
+  font-size: clamp(22px, 3.6vh, 30px);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.charts {
+  display: grid;
+  grid-template-areas: 'days professions' 'times professions';
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(10px, 2vh, 20px) 32px;
+  margin-top: clamp(10px, 2vh, 20px);
+}
+
+.days {
+  grid-area: days;
+}
+
+.times {
+  grid-area: times;
+}
+
+.professions {
+  display: flex;
+  flex-direction: column;
+  grid-area: professions;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns {
+  display: flex;
+  gap: 4px;
+  height: clamp(104px, 21vh, 190px);
+  margin-top: 6px;
+}
+
+.columns li,
+.columns div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.columns div {
+  justify-content: flex-end;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.columns i {
+  width: 100%;
+  max-width: 44px;
+  height: calc(var(--part) * (100% - 20px));
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  transition: height 500ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.times i {
+  height: calc(var(--part) * (100% - 40px));
+  background: color-mix(in srgb, var(--accent) 34%, var(--ring-mix));
+}
+
+.times .most {
+  background: var(--accent);
+}
+
+h3 small {
+  margin-inline-start: 8px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.tracked div {
+  max-width: 60px;
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.tracked i {
+  max-width: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.columns small {
+  height: 20px;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.columns span {
+  white-space: nowrap;
+}
+
+.times li:first-child small {
+  align-self: flex-start;
+}
+
+.times small {
+  font-size: 13px;
+}
+
+.bars {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: clamp(1px, calc(3vh - 14px), 13px);
+  margin-top: 6px;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 142px 1fr 40px;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.bars i {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.bars b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 500ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.bars strong {
+  text-align: end;
+}
+
+.failed {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .sheet-header {
+    grid-template-columns: 1fr 44px;
+  }
+
+  .sheet-header .choice,
+  .sheet-header .pill {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+
+  dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .charts {
+    grid-template-areas: 'days' 'professions' 'times';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bars li {
+    grid-template-columns: 130px 1fr 38px;
+  }
+}

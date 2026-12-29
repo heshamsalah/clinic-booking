@@ -1,29 +1,26 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, forkJoin, map } from 'rxjs';
-import { Appointment, NewAppointment } from './appointment';
+import { Observable } from 'rxjs';
+import { Appointment, ClinicHours, NewAppointment } from './appointment';
 
 @Injectable({ providedIn: 'root' })
 export class AppointmentService {
   private readonly http = inject(HttpClient);
 
-  getForDoctor(doctorId: number, date: string): Observable<Appointment[]> {
-    return this.http.get<Appointment[]>('/api/appointments', { params: { doctorId, date } });
+  getHours(): Observable<ClinicHours> {
+    return this.http.get<ClinicHours>('/api/appointments/hours');
   }
 
-  getForDoctors(doctorIds: number[], date: string): Observable<Appointment[]> {
-    const requests = doctorIds.map((doctorId) => this.getForDoctor(doctorId, date));
-
-    return forkJoin(requests).pipe(
-      map((lists) => {
-        const appointments = lists.flat();
-        return appointments.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-      }),
-    );
+  getAll(from: string, to: string): Observable<Appointment[]> {
+    return this.http.get<Appointment[]>('/api/appointments/all', { params: { from, to } });
   }
 
   book(appointment: NewAppointment): Observable<Appointment> {
     return this.http.post<Appointment>('/api/appointments', appointment);
+  }
+
+  setAttended(id: number, hasAttended: boolean): Observable<void> {
+    return this.http.put<void>(`/api/appointments/${id}/attended`, hasAttended);
   }
 
   cancel(id: number): Observable<void> {

@@ -20,7 +20,7 @@ public class BookingResult
         Message = message;
     }
 
-    public static BookingResult Success(AppointmentDto appointment)
+    public static BookingResult Success(AppointmentDto? appointment = null)
     {
         return new BookingResult(appointment, null, null);
     }

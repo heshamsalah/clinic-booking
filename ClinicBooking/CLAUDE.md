@@ -16,9 +16,10 @@ Take-home assessment for a junior developer role. A clinic receptionist books ap
 ## Stack
 
 - Backend: ASP.NET Core Web API, .NET 10, EF Core
-- Database: SQLite in memory (`Data Source=clinic;Mode=Memory;Cache=Shared`) with one connection kept open while the app runs, `EnsureCreated`, no migrations
+- Database: SQLite in a file (`Data Source=clinic.db`), `EnsureCreated`, no migrations. After a change in the tables or the sample data, delete `clinic.db`
 - Frontend: Angular (latest, 21 or later), standalone components, signals, Reactive Forms, Angular Material
-- Tests: xUnit
+- Phone numbers: `libphonenumber-csharp` in the backend, `libphonenumber-js` in the frontend
+- Tests: xUnit for the backend, Vitest for the frontend
 
 I know React and I am new to Angular, so compare Angular ideas to React when you explain them.
 
@@ -34,9 +35,9 @@ I know React and I am new to Angular, so compare Angular ideas to React when you
 
 | Table | Columns |
 |---|---|
-| Doctors | Id, Name, Specialty |
-| Patients | Id, FullName, Phone, DateOfBirth |
-| Appointments | Id, DoctorId, PatientId, StartsAt, IsCancelled |
+| Doctors | Id, Name, NameArabic, Specialty, SpecialtyArabic |
+| Patients | Id, FirstName, SecondName, LastName, FullName (computed), Country, Phone, DateOfBirth |
+| Appointments | Id, DoctorId, PatientId, StartsAt, IsCancelled, HasAttended |
 
 - Doctors are seeded at startup
 - `DateOfBirth` is `DateOnly`
@@ -48,8 +49,11 @@ I know React and I am new to Angular, so compare Angular ideas to React when you
 1. An appointment is 30 minutes and starts on the hour or half hour
 2. Working hours are 8:00 to 16:00, Sunday to Thursday (16 slots, last starts 15:30)
 3. A doctor cannot have two appointments at the same time
-4. A time in the past cannot be booked
+4. A time in the past, or more than 2 months ahead, cannot be booked
 5. Cancelling frees the slot
+6. A finished or attended appointment cannot be cancelled
+7. Attended can be set from the day of the appointment
+8. A patient with appointments cannot be removed
 
 Use Kuwait clinic time and inject `TimeProvider` so tests can control "now". The frontend sends `startsAt` as `2026-12-27T10:30:00`, with no `Z` and no UTC conversion.
 
@@ -59,9 +63,13 @@ Use Kuwait clinic time and inject `TimeProvider` so tests can control "now". The
 |---|---|
 | GET | /doctors |
 | GET, POST | /patients |
+| DELETE | /patients/{id} |
 | GET | /appointments?doctorId=&date= |
+| GET | /appointments/all?from=&to= |
+| GET | /appointments/hours |
 | POST | /appointments |
 | DELETE | /appointments/{id} |
+| PUT | /appointments/{id}/attended |
 
 ## Errors
 
@@ -78,14 +86,17 @@ The frontend rules must match the backend: name required, phone required and in 
 
 ## User flow
 
-1. Pick a doctor
-2. Pick a date in an inline calendar (`mat-calendar`), with past days, Fridays and Saturdays disabled
-3. See 16 slots, booked and past ones gray and disabled
-4. Click a free slot
+Everything is on one page, in English and Arabic.
+
+1. Pick a profession, or search for a doctor
+2. Pick a day: today, the next 4 open days, or a day in the next 2 months in the calendar. A blue bar shows how full each day is
+3. The clock shows how many doctors are free at each time. Full and past times are gray
+4. Click a time, and change the doctor if needed
 5. Pick a patient, or add a new one
 6. Press Book
 7. Green toast on success, red toast with the backend message on failure
-8. The appointments list has a Cancel button on each row
+8. The Appointments pop-up has a Cancel button on each row
+9. The Analytics pop-up shows how full the clinic is and exports a CSV file
 
 ## Order of work
 

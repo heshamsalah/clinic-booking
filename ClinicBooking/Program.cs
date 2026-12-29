@@ -4,15 +4,11 @@ using ClinicBooking.Appointments;
 using ClinicBooking.Data;
 using ClinicBooking.Doctors;
 using ClinicBooking.Patients;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
-using var keepAliveConnection = new SqliteConnection(connectionString);
-keepAliveConnection.Open();
 
 builder.Services.AddDbContext<ClinicBookingDbContext>(options =>
     options.UseSqlite(connectionString));

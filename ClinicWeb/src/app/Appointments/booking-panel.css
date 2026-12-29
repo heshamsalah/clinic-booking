@@ -1,0 +1,105 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, calc(4vh - 15px), 19px);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(14px, 2.8vh, 30px) clamp(16px, 1.8vw, 28px);
+}
+
+.time {
+  font-size: clamp(38px, 6.2vh, 56px);
+  font-weight: 650;
+  line-height: 1.25;
+  animation: rise 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:host-context([dir='rtl']) .time {
+  direction: ltr;
+  font-size: clamp(34px, 5.6vh, 50px);
+  line-height: 1.2;
+  text-align: end;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20%);
+  }
+}
+
+.doctors {
+  min-height: calc(32px + 2 * clamp(38px, 6.2vh, 56px) + clamp(6px, calc(4vh - 15px), 19px));
+}
+
+.doctors,
+app-patient-picker {
+  padding-top: clamp(6px, calc(4vh - 15px), 19px);
+  border-top: 1px solid var(--line);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.doctor {
+  display: grid;
+  grid-template-columns: 34px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: clamp(38px, 6.2vh, 56px);
+  padding: 0 14px 0 6px;
+  border-radius: 25px;
+  white-space: nowrap;
+}
+
+.doctor:hover {
+  background: var(--fill);
+}
+
+.doctor[aria-pressed='true'] {
+  background: var(--pale);
+  font-weight: 600;
+}
+
+.doctor svg {
+  color: var(--accent);
+  stroke-width: 2.6;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+.doctor .avatar {
+  background: var(--pale);
+  color: var(--on-pale);
+}
+
+.doctor[aria-pressed='true'] .avatar {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button {
+  flex: none;
+  margin-top: auto;
+}
+
+.waiting {
+  background: var(--pale);
+  color: var(--on-pale);
+}

@@ -1,0 +1,60 @@
+<div class="box" appArrowKeys>
+  <label class="glass">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4 4" />
+    </svg>
+    <input
+      #input
+      type="search"
+      autocomplete="off"
+      [placeholder]="text().findAnyone"
+      [attr.aria-label]="text().findAnyone"
+      [attr.aria-expanded]="isOpen()"
+      [value]="search()"
+      (input)="search.set(input.value); isOpen.set(true)"
+      (keydown.enter)="pickFirst()"
+    />
+  </label>
+
+  @if (isOpen()) {
+    <div class="results" (mousedown)="$event.preventDefault()">
+      <section [attr.aria-label]="text().doctors">
+        <h2>
+          {{ text().doctors }} <small>{{ digits(doctors().total) }}</small>
+          <small class="end">{{ text().nextFree }}</small>
+        </h2>
+        @for (doctor of doctors().shown; track doctor.id) {
+          <button data-result type="button" (click)="pickDoctor(doctor.id)">
+            <i class="avatar" aria-hidden="true">{{ initialsOf(doctor.name) }}</i>
+            <span>
+              <strong>{{ doctor.name }}</strong>
+              <small>{{ doctor.specialty }}</small>
+            </span>
+            <b class="end">{{ doctor.next }}</b>
+          </button>
+        } @empty {
+          <p class="soft">{{ text().noDoctor }}</p>
+        }
+      </section>
+
+      <section [attr.aria-label]="text().patients">
+        <h2>
+          {{ text().patients }} <small>{{ digits(patients().total) }}</small>
+        </h2>
+        @for (patient of patients().shown; track patient.id) {
+          <button data-result type="button" (click)="pickPatient(patient)">
+            <i class="avatar plain" aria-hidden="true">{{ initialsOf(patient.fullName) }}</i>
+            <span>
+              <strong dir="auto">{{ patient.fullName }}</strong>
+              <small
+                ><app-phone-number [country]="patient.country" [phone]="patient.phone"
+              /></small>
+            </span>
+          </button>
+        } @empty {
+          <p class="soft">{{ text().noPatient }}</p>
+        }
+      </section>
+    </div>
+  }
+</div>

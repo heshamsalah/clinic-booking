@@ -1,0 +1,19 @@
+<nav class="glass" [attr.aria-label]="text().professions">
+  <p>
+    {{ text().professions }}
+    <span>{{ text().freeAt(store.slot()?.time ?? '–') }}</span>
+  </p>
+  @for (specialty of store.specialties(); track specialty.name) {
+    <button
+      type="button"
+      [attr.aria-pressed]="specialty.name === store.specialty()"
+      [title]="text().doctorsFree(specialty.free, specialty.total)"
+      (click)="store.selectSpecialty(specialty.name)"
+    >
+      {{ specialty.label }}
+      <small [class.none]="!specialty.free">{{
+        specialty.free ? digits(specialty.free) : '–'
+      }}</small>
+    </button>
+  }
+</nav>

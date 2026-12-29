@@ -118,8 +118,6 @@ Both diagrams are also in [clinic-diagrams.pdf](Docs/clinic-diagrams.pdf).
 - **Live updates:** two receptionists do not see each other's bookings until the page loads again. The API blocks a double booking, but SignalR would show the change at once
 - **Doctor schedules:** all doctors have the same hours. Holidays, days off and lunch breaks are missing
 - **Phone check by code:** the app knows that a number can exist, not that it belongs to the patient. An SMS code would prove it
-- **Move an appointment:** today you cancel it and book again
-- **Browser tests in the repository:** the unit tests do not click through the page
 
 ## Fonts
 
